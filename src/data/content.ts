@@ -50,8 +50,8 @@ export const content = {
     navigationLabel: p("Navigasi footer", "Footer navigation"),
     rights: p("Hak cipta dilindungi.", "All rights reserved."),
     builtWith: p(
-      "Dibangun dengan Next.js, TypeScript & Tailwind CSS",
-      "Built with Next.js, TypeScript & Tailwind CSS",
+      "Dirancang & Dikembangkan oleh NiceDream Production.",
+      "Designed & Developed by NiceDream Production.",
     ),
   },
   hero: {
