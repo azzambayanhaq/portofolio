@@ -151,9 +151,9 @@ export function Navbar() {
     >
       <div className={cn("flex items-center", sidebarExpanded ? "justify-between" : "justify-center")}>
       <Link href="/" aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center gap-3 rounded-lg">
-        <Image src="/favicon.ico" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-lg object-cover" />
+        <Image src="/logo.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
         <span className={cn("leading-tight", !sidebarExpanded && "hidden")}>
-          <span className="block text-sm font-medium text-fg">{site.name}</span>
+          <span className="block text-sm font-medium text-fg">NiceDream Production</span>
           <span className="block font-mono text-[11px] text-muted">{site.role}</span>
         </span>
       </Link>
@@ -207,12 +207,12 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-lg lg:hidden"
         >
           <Image
-            src="/favicon.ico"
+            src="/logo.svg"
             alt=""
             width={36}
             height={36}
             unoptimized
-            className="h-9 w-9 rounded-lg object-cover transition-transform group-hover:scale-105"
+            className="h-9 w-9 object-contain transition-transform group-hover:scale-105"
           />
           <span className="hidden leading-tight lg:block">
             <span className="block text-sm font-medium text-fg">

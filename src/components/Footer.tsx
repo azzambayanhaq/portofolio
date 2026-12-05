@@ -21,14 +21,14 @@ export function Footer() {
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-3">
               <Image
-                src="/favicon.ico"
+                src="/logo.svg"
                 alt=""
                 width={36}
                 height={36}
                 unoptimized
-                className="h-9 w-9 rounded-lg object-cover transition-transform hover:scale-105"
+                className="h-9 w-9 object-contain transition-transform hover:scale-105"
               />
-              <span className="text-sm font-medium text-fg">{site.name}</span>
+              <span className="text-sm font-medium text-fg">NiceDream Production</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {t(site.tagline, site.taglineEn)}
