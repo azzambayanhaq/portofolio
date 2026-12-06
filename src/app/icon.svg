@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 56" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="nd" x1="12" y1="12" x2="60" y2="44" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#82ECE4"/>
-      <stop offset="1" stop-color="#0FA3A8"/>
-    </linearGradient>
+    <linearGradient id="nd" x1="12" y1="12" x2="60" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#82ECE4"/><stop offset="1" stop-color="#0FA3A8"/></linearGradient>
+    <linearGradient id="hat" x1="38" y1="36" x2="58" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd8dd"/><stop offset=".44" stop-color="#ff4059"/><stop offset="1" stop-color="#d6002d"/></linearGradient>
+    <filter id="neon" x="-65%" y="-65%" width="230%" height="230%"><feGaussianBlur stdDeviation="1.35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <path d="M12 44V14c0-5 6-6 9-2l19 32V12h7c9 0 15 7 15 16S56 44 47 44h-7" stroke="url(#nd)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Original ND monogram stays bare and prominent. -->
+  <path d="M12 44V14c0-5 6-6 9-2l19 32V12h7c9 0 15 7 15 16S56 44 47 44h-7" fill="none" stroke="url(#nd)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Small neon cowboy hat, with no badge or backing shape. -->
+  <g fill="none" stroke="url(#hat)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)">
+    <path d="M37 47c3-2 6.1-2.5 9.2-1.6 3.1.9 6.2-.7 12-2.5-.7 4.4-4.8 7-11.2 7.3-4.4.2-7.8-.8-10-3.2Z"/>
+    <path d="M41 45.3c1.6-2.4 2.1-5.4 1.5-8.6 2.6-1.7 6.7-1.7 9.2.2-.5 3.1.2 5.9 2.1 8.2-3.6 1.9-9.2 2-12.8.2Z"/>
+    <path d="M42.2 41.3c2.7.9 5.5.9 8.1 0" stroke-width="1.4"/>
+  </g>
 </svg>
