@@ -154,7 +154,6 @@ export function Navbar() {
         <Image src="/logo.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
         <span className={cn("leading-tight", !sidebarExpanded && "hidden")}>
           <span className="block text-sm font-medium text-fg">NiceDream Production</span>
-          <span className="block font-mono text-[11px] text-muted">{site.role}</span>
         </span>
       </Link>
       {sidebarExpanded && <button type="button" onClick={() => { setSidebarCollapsed(true); setSidebarPeek(false); }} aria-label={t(...content.nav.collapseSidebar)} title={t(...content.nav.collapseSidebar)} className="grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface/60 hover:text-fg"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>}
@@ -164,7 +163,7 @@ export function Navbar() {
       <p className={cn("mt-12 px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted", !sidebarExpanded && "sr-only")}>{t(...content.nav.navigation)}</p>
       <nav aria-label={t(...content.nav.mainNavigation)} className="mt-3">
         <ul className="flex flex-col gap-1">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <li key={item.id}>
               <Link
                 href={`/${item.id}`}
@@ -172,14 +171,27 @@ export function Navbar() {
                 aria-label={!sidebarExpanded ? t(item.label, item.labelEn) : undefined}
                 title={!sidebarExpanded ? t(item.label, item.labelEn) : undefined}
                 className={cn(
-                  "flex items-center rounded-lg py-3 text-sm transition-colors",
-                  sidebarExpanded ? "justify-between px-3" : "justify-center px-2",
+                  "flex items-center rounded-lg py-3 text-sm transition-[background-color,color,padding,gap] duration-300 ease-out",
+                  sidebarExpanded
+                    ? "justify-start gap-3 px-3"
+                    : "justify-center px-2",
                   pathname === `/${item.id}`
                     ? "bg-accent/10 text-accent"
                     : "text-muted hover:bg-surface/60 hover:text-fg",
                 )}
               >
-                {sidebarExpanded ? <>{t(item.label, item.labelEn)}<span className="font-mono text-[10px] text-muted">{`0${index + 1}`}</span></> : <SidebarIcon id={item.id} />}
+                <SidebarIcon id={item.id} />
+                <span
+                  aria-hidden={!sidebarExpanded}
+                  className={cn(
+                    "min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-out",
+                    sidebarExpanded
+                      ? "max-w-40 translate-x-0 opacity-100"
+                      : "max-w-0 -translate-x-1 opacity-0",
+                  )}
+                >
+                  {t(item.label, item.labelEn)}
+                </span>
               </Link>
             </li>
           ))}
