@@ -55,9 +55,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
-  const [sidebarPeek, setSidebarPeek] = useState(false);
-  const sidebarExpanded = !sidebarCollapsed || sidebarPeek;
   const pathname = usePathname();
   const theme = useSyncExternalStore(
     subscribeToTheme,
@@ -66,13 +63,6 @@ export function Navbar() {
   );
   const { language, setLanguage } = useLanguage();
   const t = useT();
-
-  useEffect(() => {
-    document.documentElement.style.setProperty(
-      "--sidebar-width",
-      sidebarExpanded ? "16rem" : "5rem",
-    );
-  }, [sidebarExpanded]);
 
   // Script inline di layout sudah menerapkan tema sebelum paint. Effect ini
   // menjaga tema tetap benar setelah React me-remount <html> di mode dev.
@@ -143,24 +133,15 @@ export function Navbar() {
   return (
     <>
     <aside
-      onMouseEnter={() => {
-        if (sidebarCollapsed) setSidebarPeek(true);
-      }}
-      onMouseLeave={() => setSidebarPeek(false)}
-      className={cn("fixed inset-y-0 left-0 z-50 hidden flex-col border-r border-line/70 bg-ink/90 py-6 backdrop-blur-xl transition-[width] duration-300 lg:flex", sidebarExpanded ? "w-64 px-5" : "w-20 px-3")}
+      className="fixed inset-y-0 left-0 z-50 hidden w-20 flex-col border-r border-line/70 bg-ink/90 px-3 py-6 backdrop-blur-xl lg:flex"
     >
-      <div className={cn("flex items-center", sidebarExpanded ? "justify-between" : "justify-center")}>
-      <Link href="/" aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center gap-3 rounded-lg">
+      <div className="flex items-center justify-center">
+      <Link href="/" aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center justify-center rounded-lg">
         <Image src="/logo.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
-        <span className={cn("leading-tight", !sidebarExpanded && "hidden")}>
-          <span className="block text-sm font-medium text-fg">NiceDream Production</span>
-        </span>
       </Link>
-      {sidebarExpanded && <button type="button" onClick={() => { setSidebarCollapsed(true); setSidebarPeek(false); }} aria-label={t(...content.nav.collapseSidebar)} title={t(...content.nav.collapseSidebar)} className="grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface/60 hover:text-fg"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>}
       </div>
-      {!sidebarExpanded && <button type="button" onClick={() => setSidebarCollapsed(false)} aria-label={t(...content.nav.expandSidebar)} title={t(...content.nav.expandSidebar)} className="mx-auto mt-5 grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface/60 hover:text-fg"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>}
 
-      <p className={cn("mt-12 px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted", !sidebarExpanded && "sr-only")}>{t(...content.nav.navigation)}</p>
+      <p className="sr-only">{t(...content.nav.navigation)}</p>
       <nav aria-label={t(...content.nav.mainNavigation)} className="mt-3">
         <ul className="flex flex-col gap-1">
           {navItems.map((item) => (
@@ -168,27 +149,20 @@ export function Navbar() {
               <Link
                 href={`/${item.id}`}
                 aria-current={pathname === `/${item.id}` ? "page" : undefined}
-                aria-label={!sidebarExpanded ? t(item.label, item.labelEn) : undefined}
-                title={!sidebarExpanded ? t(item.label, item.labelEn) : undefined}
+                aria-label={t(item.label, item.labelEn)}
                 className={cn(
-                  "flex items-center rounded-lg py-3 text-sm transition-[background-color,color,padding,gap] duration-300 ease-out",
-                  sidebarExpanded
-                    ? "justify-start gap-3 px-3"
-                    : "justify-center px-2",
+                  "group relative flex items-center justify-center rounded-lg px-2 py-3 text-sm transition-colors duration-300 ease-out",
                   pathname === `/${item.id}`
                     ? "bg-accent/10 text-accent"
-                    : "text-muted hover:bg-surface/60 hover:text-fg",
+                    : "text-muted hover:bg-accent/10 hover:text-accent",
                 )}
               >
-                <SidebarIcon id={item.id} />
+                <span className="grid h-5 w-5 shrink-0 place-items-center transition-transform duration-300 ease-out group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_var(--color-accent)] motion-reduce:transition-none">
+                  <SidebarIcon id={item.id} />
+                </span>
                 <span
-                  aria-hidden={!sidebarExpanded}
-                  className={cn(
-                    "min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity,transform] duration-300 ease-out",
-                    sidebarExpanded
-                      ? "max-w-40 translate-x-0 opacity-100"
-                      : "max-w-0 -translate-x-1 opacity-0",
-                  )}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[calc(100%_+_0.5rem)] top-1/2 z-50 max-w-none origin-left -translate-y-1/2 -translate-x-1 scale-x-75 overflow-visible whitespace-nowrap rounded-full border border-accent/35 bg-ink/95 px-4 py-2 text-sm font-medium text-fg opacity-0 shadow-[0_8px_28px_rgba(6,44,48,0.45)] backdrop-blur-xl transition-[opacity,transform] duration-300 ease-out group-hover:translate-x-0 group-hover:scale-x-100 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:scale-x-100 group-focus-visible:opacity-100 motion-reduce:transition-none before:absolute before:-left-3 before:top-1/2 before:h-4 before:w-4 before:-translate-y-1/2 before:rounded-l-full before:bg-ink/95 before:content-['']"
                 >
                   {t(item.label, item.labelEn)}
                 </span>
@@ -197,15 +171,12 @@ export function Navbar() {
           ))}
         </ul>
       </nav>
-      <a href={site.github} target="_blank" rel="noopener noreferrer" title="GitHub" className={cn("mt-auto rounded-lg border border-line/80 py-2.5 text-sm text-muted transition-colors hover:border-accent/40 hover:text-accent", sidebarExpanded ? "px-3" : "px-2 text-center")}>
-        {sidebarExpanded ? "GitHub" : "GH"} <span className="sr-only">{t(...content.nav.githubProfileNewTab)}</span>
-      </a>
     </aside>
 
     <header
       id="top"
       className={cn(
-        cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", sidebarExpanded ? "lg:left-64" : "lg:left-20"),
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300 lg:left-20",
         scrolled || open
           ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
           : "border-b border-transparent",
