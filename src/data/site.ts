@@ -33,7 +33,7 @@ export const site: Site = {
   instagramQr: "/contact/instagram-qr.png",
   whatsappNumber: "0881012168012",
   github: "https://github.com/azzambayanhaq",
-  url: "https://nicedream.vercel.app",
+  url: "https://nicedream.my.id",
   tagline:
     "Membangun produk web dan aplikasi desktop yang rapi dan enak dipakai.",
   taglineEn:

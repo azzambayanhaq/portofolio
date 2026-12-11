@@ -145,7 +145,7 @@ export default function Image() {
               color: "#a3c9c5",
             }}
           >
-            <div style={{ display: "flex" }}>nicedream.vercel.app</div>
+            <div style={{ display: "flex" }}>nicedream.my.id</div>
             <div style={{ display: "flex", color: "#82ece4" }}>
               Web · Desktop · AI
             </div>

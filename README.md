@@ -5,7 +5,7 @@ React 19, TypeScript, dan Tailwind CSS v4. Tema "Teal Ocean" dengan mode terang
 dan gelap, latar hujan kode Matrix, navigasi yang ramah keyboard, serta
 antarmuka dua bahasa (Indonesia/English) yang bisa diganti tanpa reload.
 
-Situs produksi: <https://nicedream.vercel.app>
+Situs produksi: <https://nicedream.my.id>
 
 ## Stack
 
@@ -36,6 +36,30 @@ Buka [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Build production |
 | `npm run start` | Jalankan hasil build |
 | `npm run lint` | Cek kode dengan ESLint |
+
+## Hosting lokal dengan Docker
+
+Docker memakai Node.js 22 agar sesuai dengan kebutuhan Next.js 16. Jalankan
+website sebagai layanan produksi di PC:
+
+```bash
+docker compose up -d --build
+```
+
+Situs tersedia lokal di <http://127.0.0.1:3000>. Port hanya dibuka pada loopback
+PC. Untuk menjalankan Cloudflare Tunnel, buat tunnel remotely-managed di
+dashboard Cloudflare dan atur hostname publik `nicedream.my.id` serta
+`www.nicedream.my.id` menuju `http://localhost:3000`. Connector memakai jaringan
+host PC dan HTTP/2. Simpan token tunnel dalam file `.env` yang diabaikan Git:
+
+```text
+CLOUDFLARE_TUNNEL_TOKEN=token-dari-dashboard
+```
+
+Lalu jalankan `docker compose --profile public up -d`. Jangan membagikan atau
+commit token tersebut. Pantau log dengan `docker compose logs -f portfolio`
+atau `docker compose logs -f cloudflared`; hentikan layanan dengan
+`docker compose down`.
 
 ## Variabel lingkungan
 
