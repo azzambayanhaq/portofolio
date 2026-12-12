@@ -12,6 +12,7 @@ export type Site = {
   instagramQr: string;
   whatsappNumber: string;
   github: string;
+  linkedin: string;
   /** URL produksi, dipakai untuk metadata, canonical, sitemap, dan robots. */
   url: string;
   tagline: string;
@@ -33,6 +34,7 @@ export const site: Site = {
   instagramQr: "/contact/instagram-qr.png",
   whatsappNumber: "0881012168012",
   github: "https://github.com/azzambayanhaq",
+  linkedin: "https://www.linkedin.com/in/azzam-bayanhaq/",
   url: "https://nicedream.my.id",
   tagline:
     "Membangun produk web dan aplikasi desktop yang rapi dan enak dipakai.",

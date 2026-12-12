@@ -11,6 +11,7 @@ import {
   IconArrowUpRight,
   IconGithub,
   IconInstagram,
+  IconLinkedin,
   IconMessageCircle,
   IconMail,
   IconMapPin,
@@ -98,6 +99,22 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
                     </span>
                   </a>
 
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40"
+                  >
+                    <IconLinkedin
+                      className="h-4 w-4 text-accent"
+                      aria-hidden="true"
+                    />
+                    LinkedIn
+                    <span className="sr-only">
+                      {t(...content.common.newTab)}
+                    </span>
+                  </a>
+
                   {site.email ? (
                     <a
                       href={`mailto:${site.email}`}
@@ -127,6 +144,13 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
                     label="GitHub"
                     value={`@${site.handle}`}
                     href={site.github}
+                    external
+                  />
+                  <ContactRow
+                    icon={<IconLinkedin className="h-4 w-4" />}
+                    label="LinkedIn"
+                    value="linkedin.com/in/azzam-bayanhaq"
+                    href={site.linkedin}
                     external
                   />
                   <ContactRow

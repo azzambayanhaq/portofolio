@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import {
   IconArrowRight,
   IconGithub,
+  IconLinkedin,
   IconMail,
 } from "@/components/icons";
 import { useLanguage, useT } from "@/components/LanguageProvider";
@@ -98,6 +99,19 @@ export function Hero() {
               >
                 <IconGithub className="h-4 w-4" aria-hidden="true" />
                 GitHub
+                <span className="sr-only">
+                  {t(...content.common.newTab)}
+                </span>
+              </a>
+
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+              >
+                <IconLinkedin className="h-4 w-4" aria-hidden="true" />
+                LinkedIn
                 <span className="sr-only">
                   {t(...content.common.newTab)}
                 </span>
