@@ -236,44 +236,40 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div role="group" aria-label={t(...content.nav.chooseLanguage)} className="flex items-center rounded-lg border border-line/80 p-0.5 text-xs">
-            <button type="button" onClick={() => setLanguage("id")} aria-pressed={language === "id"} className={cn("rounded-md px-2 py-1.5", language === "id" ? "bg-accent text-ink" : "text-muted hover:text-fg")}>ID</button>
-            <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={cn("rounded-md px-2 py-1.5", language === "en" ? "bg-accent text-ink" : "text-muted hover:text-fg")}>EN</button>
+          <div role="group" aria-label={t(...content.nav.chooseLanguage)} className="flex items-center text-xs">
+            <button
+              type="button"
+              onClick={() => setLanguage(language === "id" ? "en" : "id")}
+              aria-label={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
+              title={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
+              className="h-9 min-w-10 rounded-lg border border-line/80 bg-surface/50 px-2.5 font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg"
+            >
+              {language === "id" ? "EN" : "ID"}
+            </button>
           </div>
           <div
             role="group"
             aria-label={t(...content.nav.chooseTheme)}
-            className="inline-flex items-center gap-0.5 rounded-lg border border-line/80 bg-surface/50 p-0.5"
+            className="inline-flex items-center"
           >
             <button
               type="button"
-              onClick={() => setTheme("light")}
-              aria-label={t(...content.nav.lightMode)}
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              aria-label={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
               aria-pressed={theme === "light"}
-              title={t(...content.nav.lightMode)}
+              title={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
               className={cn(
-                "grid h-8 w-8 place-items-center rounded-md transition-colors",
+                "grid h-9 w-9 place-items-center rounded-lg border transition-colors",
                 theme === "light"
-                  ? "bg-accent text-ink"
-                  : "text-muted hover:text-fg",
+                  ? "border-accent bg-accent text-ink"
+                  : "border-line/80 bg-surface/50 text-muted hover:border-accent/50 hover:text-fg",
               )}
             >
-              <IconSun className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme("dark")}
-              aria-label={t(...content.nav.darkMode)}
-              aria-pressed={theme === "dark"}
-              title={t(...content.nav.darkMode)}
-              className={cn(
-                "grid h-8 w-8 place-items-center rounded-md transition-colors",
-                theme === "dark"
-                  ? "bg-accent text-ink"
-                  : "text-muted hover:text-fg",
+              {theme === "light" ? (
+                <IconMoon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <IconSun className="h-4 w-4" aria-hidden="true" />
               )}
-            >
-              <IconMoon className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 

@@ -32,6 +32,8 @@ export const content = {
     navigation: p("Navigasi", "Navigation"),
     mainNavigation: p("Navigasi utama", "Main navigation"),
     chooseLanguage: p("Pilih bahasa", "Choose language"),
+    switchToEnglish: p("Ganti bahasa ke Inggris", "Switch language to English"),
+    switchToIndonesian: p("Ganti bahasa ke Indonesia", "Switch language to Indonesian"),
     chooseTheme: p("Pilih tema", "Choose theme"),
     lightMode: p("Mode terang", "Light mode"),
     darkMode: p("Mode gelap", "Dark mode"),
