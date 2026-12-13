@@ -191,37 +191,33 @@ export const content = {
   feedback: {
     title: p("Kritik dan Saran", "Feedback"),
     description: p(
-      "Bagikan masukan tentang website ini. Nama atau inisial boleh digunakan; komentar akan ditinjau sebelum ditampilkan.",
-      "Share your thoughts about this website. You may use a name or initials; comments are reviewed before they appear.",
+      "Bagikan masukan tentang website ini. Pesan akan disiapkan untuk dikirim secara pribadi melalui WhatsApp atau email.",
+      "Share your thoughts about this website. Your message will be prepared for private delivery through WhatsApp or email.",
     ),
     nameLabel: p("Nama atau inisial", "Name or initials"),
     optional: p("Opsional", "Optional"),
     namePlaceholder: p("Contoh: Budi atau B", "e.g. Alex or A"),
-    commentLabel: p("Komentar", "Comment"),
-    commentPlaceholder: p(
-      "Tulis kritik atau saran...",
-      "Write your feedback...",
+    messageLabel: p("Pesan", "Message"),
+    messagePlaceholder: p(
+      "Tulis kritik, saran, atau pesan...",
+      "Write your feedback or message...",
     ),
-    submit: p("Kirim untuk ditinjau", "Submit for review"),
-    sending: p("Mengirim…", "Sending…"),
-    notConnected: p(
-      "Formulir belum tersambung. Silakan kirim kritik dan saran melalui WhatsApp.",
-      "The form is not connected yet. Please send your feedback via WhatsApp.",
+    messageIntro: p("Pesan dari formulir portofolio", "Message from the portfolio form"),
+    whatsappCta: p("Lanjutkan via WhatsApp", "Continue via WhatsApp"),
+    emailCta: p("Kirim via email", "Send via email"),
+    whatsappReady: p(
+      "WhatsApp terbuka dengan pesan Anda. Tekan Kirim di WhatsApp untuk mengirimnya.",
+      "WhatsApp opened with your message. Press Send in WhatsApp to deliver it.",
     ),
-    submitError: p(
-      "Komentar belum berhasil dikirim. Coba lagi nanti.",
-      "Your comment could not be submitted. Please try again later.",
+    emailReady: p(
+      "Aplikasi email terbuka dengan pesan Anda. Tekan Kirim untuk mengirimnya.",
+      "Your email app opened with the message. Press Send to deliver it.",
     ),
-    submitted: p(
-      "Terima kasih! Komentar Anda akan tampil setelah ditinjau.",
-      "Thank you! Your comment will appear after review.",
+    emailNotConfigured: p(
+      "Alamat email tujuan belum diatur.",
+      "The destination email address is not configured yet.",
     ),
-    visitorComments: p("Komentar pengunjung", "Visitor comments"),
-    noComments: p(
-      "Belum ada komentar yang ditampilkan.",
-      "No comments to display yet.",
-    ),
-    anonymous: p("Anonim", "Anonymous"),
+    emailSubject: p("Pesan dari portofolio", "Message from portfolio"),
   },
   gallery: {
     label: p("Galeri foto", "Photo gallery"),

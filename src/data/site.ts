@@ -28,7 +28,7 @@ export const site: Site = {
   location: "Indonesia",
   availability: "Terbuka untuk Kolaborasi",
   availabilityEn: "Open to collaboration",
-  email: "",
+  email: "azzamuslim@gmail.com",
   instagramHandle: "azzam_bayanhaq",
   instagramUrl: "https://www.instagram.com/azzam_bayanhaq/",
   instagramQr: "/contact/instagram-qr.png",
