@@ -35,7 +35,7 @@ export const site: Site = {
   whatsappNumber: "0881012168012",
   github: "https://github.com/azzambayanhaq",
   linkedin: "https://www.linkedin.com/in/azzam-bayanhaq/",
-  url: "https://nicedream.my.id",
+  url: "https://portofolio.nicedream.my.id",
   tagline:
     "Membangun produk web dan aplikasi desktop yang rapi dan enak dipakai.",
   taglineEn:
