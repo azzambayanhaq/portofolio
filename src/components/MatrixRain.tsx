@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 
 /** Karakter yang dipakai hujan kode. */
 const CHARACTERS = "ND01NETDQM{}[]<>/;";
+/** Sesekali tampil sebagai rangkaian huruf di kolom hujan yang sudah ada. */
+const BRAND_STREAMS = ["NICEDREAM", "ND", "NETDQM"] as const;
 /** Tinggi huruf (px) — sekaligus jarak antar baris. */
 const FONT_SIZE = 16;
 /** Jarak antar kolom dalam satuan lebar huruf. Makin kecil, makin rapat. */
@@ -84,10 +86,18 @@ export function MatrixRain() {
           context.fillStyle =
             tail === 0 || i % 5 === 0 ? primary : secondary;
 
-          const index =
-            ((row + i * 7) % CHARACTERS.length + CHARACTERS.length) %
-            CHARACTERS.length;
-          context.fillText(CHARACTERS[index], x, y);
+          const phraseIndex = i % 13 === 0 ? Math.floor(i / 13) : -1;
+          if (phraseIndex >= 0) {
+            const phrase = BRAND_STREAMS[phraseIndex % BRAND_STREAMS.length];
+            const phrasePosition =
+              ((row % phrase.length) + phrase.length) % phrase.length;
+            context.fillText(phrase[phrasePosition], x, y);
+          } else {
+            const index =
+              ((row + i * 7) % CHARACTERS.length + CHARACTERS.length) %
+              CHARACTERS.length;
+            context.fillText(CHARACTERS[index], x, y);
+          }
         }
 
         // Posisi disimpan sebagai pecahan baris supaya kecepatan mulus.
