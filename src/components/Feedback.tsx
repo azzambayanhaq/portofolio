@@ -37,7 +37,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   return (
     <section
       aria-labelledby="feedback-title"
-      className="rounded-2xl border border-line/70 bg-ink/50 p-5 sm:p-7"
+      className="neu-card rounded-2xl p-5 sm:p-7"
     >
       <FeedbackHeading id="feedback-title" className="text-xl font-semibold text-fg">
         {t(...copy.title)}
@@ -72,7 +72,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             onChange={(event) => setName(event.target.value)}
             maxLength={40}
             autoComplete="name"
-            className="min-w-0 rounded-lg border border-line-strong/70 bg-surface/60 px-3 py-2.5 text-base placeholder:text-muted focus:border-accent sm:text-sm"
+            className="neu-inset min-w-0 rounded-xl border border-line-strong/40 px-3 py-3 text-base placeholder:text-muted focus:border-accent sm:text-sm"
             placeholder={t(...copy.namePlaceholder)}
           />
         </label>
@@ -88,7 +88,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             onChange={(event) => setMessage(event.target.value)}
             maxLength={1000}
             rows={4}
-            className="resize-y min-w-0 rounded-lg border border-line-strong/70 bg-surface/60 px-3 py-2.5 text-base placeholder:text-muted focus:border-accent sm:text-sm"
+            className="resize-y neu-inset min-w-0 rounded-xl border border-line-strong/40 px-3 py-3 text-base placeholder:text-muted focus:border-accent sm:text-sm"
             placeholder={t(...copy.messagePlaceholder)}
           />
         </label>
@@ -98,7 +98,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             type="submit"
             value="whatsapp"
             disabled={empty}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
+            className="neu-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-ink enabled:hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
           >
             <IconMessageCircle className="h-4 w-4" />
             {t(...copy.whatsappCta)}
@@ -109,7 +109,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
               type="submit"
               value="email"
               disabled={empty}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface/50 px-3 text-sm font-medium text-fg transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
+              className="neu-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium text-fg enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
             >
               <IconMail className="h-4 w-4 text-accent" />
               {t(...copy.emailCta)}
@@ -119,7 +119,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             type="button"
             disabled={empty}
             onClick={copyMessage}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-muted hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="neu-button inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium text-muted enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             <IconCopy className="h-4 w-4" />
             {t(...copy.copyMessage)}
@@ -133,7 +133,7 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
             readOnly
             rows={5}
             aria-label={t(...copy.copyMessage)}
-            className="min-w-0 rounded-lg border border-line bg-surface p-3 text-base text-fg"
+            className="neu-inset min-w-0 rounded-xl border border-line-strong/40 p-3 text-base text-fg"
             value={body}
             onFocus={(event) => event.currentTarget.select()}
           />

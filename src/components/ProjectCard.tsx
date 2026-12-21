@@ -44,10 +44,7 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface/30",
-        "transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/35 hover:bg-surface/60",
-        "hover:shadow-[0_28px_70px_-40px_color-mix(in_oklab,var(--color-accent)_55%,transparent)]",
-        "focus-within:-translate-y-1 focus-within:border-accent/35",
+        "neu-card relative flex flex-col overflow-hidden rounded-2xl",
         featured && "lg:flex-row",
         className,
       )}
@@ -106,7 +103,7 @@ export function ProjectCard({
             {stack.map((tech) => (
               <li
                 key={tech}
-                className="rounded-md border border-line/70 bg-ink/50 px-2 py-1 font-mono text-[11px] text-muted"
+                className="neu-tag rounded-lg px-3 py-1.5 font-mono text-xs text-muted"
               >
                 {tech}
               </li>
@@ -120,7 +117,7 @@ export function ProjectCard({
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-accent-soft"
+              className="neu-button inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-ink hover:bg-accent-soft"
             >
               {t(...content.common.visitWebsite)}
               <IconArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -135,7 +132,7 @@ export function ProjectCard({
               href={repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface/60 px-3.5 py-2 text-[13px] font-medium text-fg transition-colors hover:border-accent/40 hover:text-accent"
+              className="neu-button inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium text-fg hover:text-accent"
             >
               <IconGithub className="h-3.5 w-3.5" aria-hidden="true" />
               {t(...content.common.sourceCode)}

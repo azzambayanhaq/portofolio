@@ -37,7 +37,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-7 px-5 pb-12 pt-24 sm:gap-12 sm:px-8 sm:pt-32 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-28 lg:pt-40">
         <div className="@container">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1.5 text-xs font-medium text-accent-soft">
+            <p className="neu-inset inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-accent-soft">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-accent" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
@@ -74,7 +74,7 @@ export function Hero() {
             <div className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <SectionLink
                 section="projects"
-                className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-2 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft sm:gap-2 sm:px-5"
+                className="neu-button group inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-2 py-3 text-sm font-semibold text-ink hover:bg-accent-soft sm:gap-2 sm:px-5"
               >
                 {t(...content.hero.projectsCta)}
                 <IconArrowRight
@@ -85,18 +85,18 @@ export function Hero() {
 
               <SectionLink
                 section="contact"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface/50 px-2 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface sm:gap-2 sm:px-5"
+                className="neu-button inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-sm font-medium text-fg hover:text-accent sm:gap-2 sm:px-5"
               >
                 <IconMail className="hidden h-4 w-4 text-accent min-[360px]:block" aria-hidden="true" />
                 {t(...content.hero.contactCta)}
               </SectionLink>
 
-              <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex">
+              <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
                 <a
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+                  className="neu-button inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted hover:text-accent"
                 >
                   <IconGithub className="h-4 w-4" aria-hidden="true" />
                   GitHub
@@ -109,7 +109,7 @@ export function Hero() {
                   href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+                  className="neu-button inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted hover:text-accent"
                 >
                   <IconLinkedin className="h-4 w-4" aria-hidden="true" />
                   LinkedIn
@@ -137,10 +137,10 @@ function PortraitCard() {
     <div className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[27rem] lg:max-w-[31rem]">
       <div
         aria-hidden="true"
-        className="absolute inset-[8%] -z-10 rounded-full bg-accent/30 blur-[70px]"
+        className="absolute inset-[8%] -z-10 rounded-full bg-accent/10 blur-[70px]"
       />
-      <div className="absolute inset-[3%] rounded-full border border-accent/70 shadow-[0_0_26px_color-mix(in_oklab,var(--color-accent)_44%,transparent),inset_0_0_24px_color-mix(in_oklab,var(--color-accent)_14%,transparent)]" />
-      <div className="absolute inset-[6%] overflow-hidden rounded-full border-[5px] border-ink bg-ink-soft shadow-[0_28px_90px_-28px_rgba(0,0,0,0.8)]">
+      <div className="neu-portrait absolute inset-[3%] rounded-full" />
+      <div className="neu-inset absolute inset-[6%] overflow-hidden rounded-full border-[5px] border-ink">
         <Image
           src={portrait.src}
           alt={t(portrait.alt, portrait.altEn)}

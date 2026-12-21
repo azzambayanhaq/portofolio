@@ -157,7 +157,7 @@ export function Navbar() {
 
       <p className="sr-only">{t(...content.nav.navigation)}</p>
       <nav aria-label={t(...content.nav.mainNavigation)} className="mt-3">
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-3">
           {navItems.map((item) => (
             <li key={item.id}>
               <Link
@@ -165,10 +165,10 @@ export function Navbar() {
                 aria-current={pathname === `/${item.id}` ? "page" : undefined}
                 aria-label={t(item.label, item.labelEn)}
                 className={cn(
-                  "group relative flex items-center justify-center rounded-lg px-2 py-3 text-sm transition-colors duration-300 ease-out",
+                  "neu-button group relative flex items-center justify-center rounded-xl px-2 py-3 text-sm",
                   pathname === `/${item.id}`
-                    ? "bg-accent/10 text-accent before:absolute before:-left-3 before:h-6 before:w-1 before:rounded-r-full before:bg-accent"
-                    : "text-muted hover:bg-accent/10 hover:text-accent",
+                    ? "text-accent before:absolute before:-left-3 before:h-6 before:w-1 before:rounded-r-full before:bg-accent"
+                    : "text-muted hover:text-accent",
                 )}
               >
                 <span className="grid h-5 w-5 shrink-0 place-items-center transition-transform duration-300 ease-out group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_var(--color-accent)] motion-reduce:transition-none">
@@ -261,7 +261,7 @@ export function Navbar() {
               onClick={() => setLanguage(language === "id" ? "en" : "id")}
               aria-label={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
               title={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
-              className="h-9 min-w-10 rounded-lg border border-line/80 bg-surface/50 px-2.5 font-medium text-muted transition-colors hover:border-accent/50 hover:text-fg"
+              className="neu-button h-9 min-w-10 rounded-xl px-2.5 font-medium text-muted hover:text-accent"
             >
               {language === "id" ? "EN" : "ID"}
             </button>
@@ -277,10 +277,10 @@ export function Navbar() {
               aria-label={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
               title={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
               className={cn(
-                "grid h-9 w-9 place-items-center rounded-lg border transition-colors",
+                "neu-button grid h-9 w-9 place-items-center rounded-xl",
                 theme === "light"
-                  ? "border-accent bg-accent text-ink"
-                  : "border-line/80 bg-surface/50 text-muted hover:border-accent/50 hover:text-fg",
+                  ? "bg-accent text-ink"
+                  : "text-muted hover:text-accent",
               )}
             >
               {theme === "light" ? (
@@ -296,14 +296,14 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t(...content.nav.githubProfileNewTab)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line/80 text-muted transition-colors hover:border-accent/40 hover:text-accent"
+            className="neu-button grid h-9 w-9 place-items-center rounded-xl text-muted hover:text-accent"
           >
             <IconGithub className="h-4 w-4" aria-hidden="true" />
           </a>
 
           <Link
             href="/contact"
-            className="hidden rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:border-accent/70 hover:bg-accent/15 md:inline-flex"
+            className="neu-button hidden rounded-xl px-4 py-2 text-sm font-medium text-accent hover:text-accent-soft md:inline-flex"
           >
             {t(...content.nav.contactCta)}
           </Link>
@@ -315,7 +315,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t(...content.nav.closeMenu) : t(...content.nav.openMenu)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line/80 text-fg transition-colors hover:border-accent/40 hover:text-accent md:hidden"
+            className="neu-button grid h-9 w-9 place-items-center rounded-xl text-fg hover:text-accent md:hidden"
           >
             {open ? (
               <IconClose className="h-4 w-4" aria-hidden="true" />
@@ -342,7 +342,7 @@ export function Navbar() {
         )}
       >
         <nav aria-label={t(...content.nav.mobileNavigation)} className="mx-auto max-w-6xl px-5 py-4">
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-3">
             {navItems.map((item) => (
               <li key={item.id}>
                 <SectionLink
@@ -350,7 +350,7 @@ export function Navbar() {
                   aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors",
+                    "neu-button flex items-center gap-3 rounded-xl px-3 py-3 text-sm",
                     pathname === `/${item.id}`
                       ? "bg-accent/10 text-accent"
                       : "text-muted hover:bg-surface/60 hover:text-fg",
@@ -368,7 +368,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-line-strong px-4 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:text-accent"
+            className="neu-button mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-fg hover:text-accent"
           >
             <IconGithub className="h-4 w-4" aria-hidden="true" />
             GitHub

@@ -99,7 +99,7 @@ export function ProjectThumbnail({
       />
 
       <div className="relative flex h-full flex-col justify-center gap-3 p-3 sm:gap-4 sm:p-5">
-        <div className="flex items-center gap-2 rounded-lg border border-line/60 bg-ink/70 px-3 py-2">
+        <div className="neu-inset flex items-center gap-2 rounded-xl px-3 py-2">
           <span className="hidden items-center gap-1.5 min-[375px]:flex" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-line-strong" />
             <span className="h-2 w-2 rounded-full bg-line-strong" />
@@ -113,7 +113,7 @@ export function ProjectThumbnail({
               aria-label={t(
                 ...content.project.visitHost(hostOf(project.liveUrl, fallbackHost)),
               )}
-              className="min-w-0 flex-1 rounded bg-surface/70 px-2 py-1 font-mono text-[11px] text-muted transition-colors [overflow-wrap:anywhere] hover:text-accent"
+              className="min-w-0 flex-1 rounded px-2 py-1 font-mono text-xs text-muted transition-colors [overflow-wrap:anywhere] hover:text-accent"
             >
               {hostOf(project.liveUrl, fallbackHost)}
             </a>
@@ -129,7 +129,7 @@ export function ProjectThumbnail({
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative block aspect-[2/1] w-full shrink-0 overflow-hidden rounded-lg bg-ink"
+            className="neu-tile relative block aspect-[2/1] w-full shrink-0 overflow-hidden rounded-xl bg-ink"
           >
             <Image
               src={themeImages[0].src}

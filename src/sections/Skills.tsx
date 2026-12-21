@@ -47,15 +47,15 @@ export function Skills({ level = 2 }: { level?: 1 | 2 }) {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {skillGroups.map((group, index) => {
             const Icon = iconMap[group.icon];
 
             return (
               <Reveal key={group.title} delay={index * 80}>
-                <div className="group h-full rounded-2xl border border-line/80 bg-surface/30 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-surface/60">
+                <div className="neu-card h-full rounded-2xl p-6">
                   <div className="flex items-start gap-4">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line/80 bg-ink/60 text-accent transition-colors group-hover:border-accent/40">
+                    <span className="neu-tile grid h-10 w-10 shrink-0 place-items-center rounded-xl text-accent">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
@@ -72,7 +72,7 @@ export function Skills({ level = 2 }: { level?: 1 | 2 }) {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-md border border-line/70 bg-ink/50 px-2.5 py-1 font-mono text-[11px] text-muted transition-colors group-hover:border-line-strong group-hover:text-fg"
+                        className="neu-tag rounded-lg px-3 py-1.5 font-mono text-xs text-muted"
                       >
                         {item}
                       </li>

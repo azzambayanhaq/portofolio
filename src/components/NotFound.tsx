@@ -48,7 +48,7 @@ export function NotFound() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
+              className="neu-button group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink hover:bg-accent-soft"
             >
               {t(...copy.homeCta)}
               <IconArrowRight
@@ -59,7 +59,7 @@ export function NotFound() {
 
             <SectionLink
               section="projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
+              className="neu-button inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-fg hover:text-accent"
             >
               {t(...copy.projectsCta)}
               <IconArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -35,23 +35,23 @@ export function Experience({ level = 2 }: { level?: 1 | 2 }) {
               className="sm:grid sm:grid-cols-[7rem_1fr] sm:gap-8"
             >
               <Reveal className="hidden sm:block">
-                <p className="pt-1 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+                <p className="pt-7 font-mono text-xs uppercase tracking-[0.18em] text-muted">
                   {entry.period === "Sekarang" ? t(...content.common.present) : entry.period}
                 </p>
               </Reveal>
 
-              <Reveal delay={60 + index * 40}>
-                <div className="relative border-l border-line/80 pb-10 pl-6">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full",
-                      entry.current
-                        ? "bg-accent ring-4 ring-accent/15"
-                        : "bg-line-strong",
-                    )}
-                  />
-
+              <Reveal
+                delay={60 + index * 40}
+                className="relative border-l border-line-strong/40 pb-7 pl-5 sm:pl-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "neu-tile absolute -left-px top-6 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-ink sm:top-7",
+                    entry.current ? "bg-accent" : "bg-line-strong",
+                  )}
+                />
+                <div className="neu-card rounded-2xl p-5 sm:p-6">
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted sm:hidden">
                     {entry.period === "Sekarang" ? t(...content.common.present) : entry.period}
                   </p>
@@ -69,7 +69,7 @@ export function Experience({ level = 2 }: { level?: 1 | 2 }) {
                       {entry.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-md border border-line/70 bg-ink/50 px-2.5 py-1 font-mono text-[11px] text-muted"
+                          className="neu-tag rounded-lg px-3 py-1.5 font-mono text-xs text-muted"
                         >
                           {tag}
                         </li>

@@ -57,10 +57,10 @@ export function About({ level = 2 }: { level?: 1 | 2 }) {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:content-start">
+          <div className="grid gap-5 sm:grid-cols-2 lg:content-start">
             {facts.map((fact, index) => (
               <Reveal key={fact.label[0]} delay={120 + index * 80}>
-                <div className="h-full rounded-xl border border-line/80 bg-surface/30 p-5 transition-colors hover:border-accent/30 hover:bg-surface/60">
+                <div className="neu-card h-full rounded-2xl p-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                     {t(...fact.label)}
                   </p>

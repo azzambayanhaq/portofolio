@@ -29,7 +29,7 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-line/80 bg-surface/40 p-4 min-[375px]:p-6 sm:p-10 lg:p-12">
+          <div className="neu-card relative overflow-hidden rounded-3xl p-4 min-[375px]:p-6 sm:p-10 lg:p-12">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
@@ -60,7 +60,7 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
                   </span>
                 </div>
 
-                <ul className="mt-7 divide-y divide-line/70 overflow-hidden rounded-2xl border border-line/70 bg-ink/50">
+                <ul className="mt-7 neu-inset divide-y divide-line/70 overflow-hidden rounded-2xl">
                   <ContactRow
                     icon={<IconMessageCircle className="h-4 w-4" />}
                     label="WhatsApp Business"
@@ -80,7 +80,7 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
               </div>
 
               <div className="space-y-4">
-                <ul className="divide-y divide-line/70 overflow-hidden rounded-2xl border border-line/70 bg-ink/50">
+                <ul className="neu-inset divide-y divide-line/70 overflow-hidden rounded-2xl">
                   <ContactRow
                     icon={<IconGithub className="h-4 w-4" />}
                     label="GitHub"
@@ -101,7 +101,7 @@ export function Contact({ level = 2 }: { level?: 1 | 2 }) {
                   href={site.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-wrap items-center justify-center gap-3 rounded-2xl min-[420px]:justify-start sm:gap-4 border border-line/70 bg-ink/50 p-3 transition-colors hover:border-accent/35 hover:bg-surface/50"
+                  className="neu-inset group flex flex-wrap items-center justify-center gap-3 rounded-2xl p-3 min-[420px]:justify-start sm:gap-4"
                 >
                   <Image
                     src={site.instagramQr}
@@ -160,7 +160,7 @@ function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
           : {})}
         className="group flex items-center gap-2 px-2.5 py-3 transition-colors hover:bg-surface/60 focus-visible:-outline-offset-2 sm:gap-3 sm:px-4 sm:py-4"
       >
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line/70 bg-surface/60 text-accent sm:h-9 sm:w-9">
+        <span className="neu-tile grid h-8 w-8 shrink-0 place-items-center rounded-lg text-accent sm:h-9 sm:w-9">
           {icon}
         </span>
         <span className="min-w-0">

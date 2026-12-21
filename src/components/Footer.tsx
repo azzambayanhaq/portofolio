@@ -59,7 +59,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t(...content.nav.githubProfileNewTab)}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-line/80 text-muted transition-colors hover:border-accent/40 hover:text-accent"
+              className="neu-button grid h-10 w-10 place-items-center rounded-xl text-muted hover:text-accent"
             >
               <IconGithub className="h-4 w-4" aria-hidden="true" />
             </a>
