@@ -17,7 +17,7 @@ export type CopyPair = ReturnType<typeof p>;
 export const content = {
   common: {
     newTab: p(" (buka di tab baru)", " (opens in a new tab)"),
-    sourceCode: p("Kode sumber", "Source code"),
+    sourceCode: p("Kode situs", "Website code"),
     visitWebsite: p("Cek websitenya", "Visit website"),
     preview: p("Pratinjau", "Preview"),
     present: p("Sekarang", "Present"),
@@ -27,17 +27,14 @@ export const content = {
   },
   nav: {
     home: p("ke beranda", "back to home"),
-    collapseSidebar: p("Minimalkan sidebar", "Collapse sidebar"),
-    expandSidebar: p("Perluas sidebar", "Expand sidebar"),
     navigation: p("Navigasi", "Navigation"),
     mainNavigation: p("Navigasi utama", "Main navigation"),
     chooseLanguage: p("Pilih bahasa", "Choose language"),
     switchToEnglish: p("Ganti bahasa ke Inggris", "Switch language to English"),
     switchToIndonesian: p("Ganti bahasa ke Indonesia", "Switch language to Indonesian"),
     chooseTheme: p("Pilih tema", "Choose theme"),
-    lightMode: p("Mode terang", "Light mode"),
-    darkMode: p("Mode gelap", "Dark mode"),
-    githubProfile: p("Profil GitHub", "GitHub profile"),
+    lightMode: p("Aktifkan mode terang", "Switch to light mode"),
+    darkMode: p("Aktifkan mode gelap", "Switch to dark mode"),
     githubProfileNewTab: p(
       "Profil GitHub (buka di tab baru)",
       "GitHub profile (opens in a new tab)",
@@ -65,7 +62,7 @@ export const content = {
     greeting: p("Halo, saya ", "Hi, I'm "),
     /** Awalan baris kedua, sebelum teks yang berganti-ganti. */
     linePrefix: p("Saya ", "I'm "),
-    projectsCta: p("Lihat Proyek", "View Projects"),
+    projectsCta: p("Lihat Proyek", "View Project"),
     contactCta: p("Hubungi Saya", "Contact Me"),
     rotatingSkills: {
       id: [
@@ -88,20 +85,13 @@ export const content = {
     about: {
       eyebrow: p("Tentang Saya", "About Me"),
       title: p(
-        "Terus belajar, bertumbuh, dan membangun hal yang bermanfaat.",
-        "Always learning, growing, and building useful things.",
+        "Dari lab komputer ke pengembangan aplikasi.",
+        "From the computer lab to building software.",
       ),
     },
     projects: {
-      eyebrow: p("Proyek Pilihan", "Selected Projects"),
-      title: p(
-        "Beberapa hal yang sudah saya bangun.",
-        "A few things I have built.",
-      ),
-      description: p(
-        "Dari aplikasi desktop open source sampai situs web. Setiap proyek punya tautan ke demo atau kode sumbernya.",
-        "From an open-source desktop app to websites. Each project links to its live site or source code.",
-      ),
+      eyebrow: p("Proyek Pilihan", "Featured Project"),
+      title: p("Galeri karya tim kami.", "A home for our team’s work."),
     },
     skills: {
       eyebrow: p("Keahlian", "Skills"),
@@ -110,19 +100,19 @@ export const content = {
         "Tools I use every day.",
       ),
       description: p(
-        "Bukan daftar panjang tanpa arah, tetapi alat yang benar-benar saya gunakan untuk membangun dan merilis produk.",
-        "Not a long list without direction, but the tools I actually use to build and ship products.",
+        "Saya memakai React dan TypeScript untuk web, serta Python dan PySide6 untuk aplikasi desktop.",
+        "I use React and TypeScript for the web, and Python and PySide6 for desktop apps.",
       ),
     },
     journey: {
       eyebrow: p("Perjalanan", "Journey"),
       title: p(
-        "Jejak proyek yang saya kerjakan.",
-        "A timeline of my projects.",
+        "Pengalaman kerja dan proyek saya.",
+        "My work experience and projects.",
       ),
       description: p(
-        "Urutan singkat dari proyek pertama sampai yang terbaru, beserta teknologi yang terlibat di dalamnya.",
-        "A brief timeline from my first project to the latest, including the technologies involved.",
+        "Perjalanan saya mengenal teknologi, dari mengelola lab hingga merilis NetDQM.",
+        "How I got into technology, from running a computer lab to releasing NetDQM.",
       ),
     },
     contact: {
@@ -141,14 +131,14 @@ export const content = {
     facts: [
       {
         label: p("Fokus", "Focus"),
-        value: p("Web & Desktop App", "Web & Desktop App"),
+        value: p("Aplikasi web & desktop", "Web & desktop apps"),
       },
       {
         label: p("Stack utama", "Main stack"),
         value: p("TypeScript · Python", "TypeScript · Python"),
       },
       {
-        label: p("Basis", "Based in"),
+        label: p("Lokasi", "Based in"),
         value: p(site.location, site.location),
       },
       {
@@ -176,11 +166,6 @@ export const content = {
     ),
   },
   contact: {
-    githubCta: p("Hubungi lewat GitHub", "Connect on GitHub"),
-    whatsappCta: p("Chat via WhatsApp", "Chat on WhatsApp"),
-    emailCta: p("Kirim Email", "Send Email"),
-    location: p("Lokasi", "Location"),
-    status: p("Status", "Availability"),
     openProfile: p("Buka profil", "Open profile"),
     instagramQrAlt: (handle: string) =>
       p(
@@ -189,10 +174,10 @@ export const content = {
       ),
   },
   feedback: {
-    title: p("Kritik dan Saran", "Feedback"),
+    title: p("Pesan dan saran", "Messages and feedback"),
     description: p(
-      "Bagikan masukan tentang website ini. Pesan akan disiapkan untuk dikirim secara pribadi melalui WhatsApp atau email.",
-      "Share your thoughts about this website. Your message will be prepared for private delivery through WhatsApp or email.",
+      "Tulis pesan, lalu pilih WhatsApp atau email. Anda bisa meninjau dan mengirimnya di aplikasi pilihan Anda.",
+      "Write a message, then choose WhatsApp or email. Review and send it in your preferred app.",
     ),
     nameLabel: p("Nama atau inisial", "Name or initials"),
     optional: p("Opsional", "Optional"),
@@ -204,18 +189,20 @@ export const content = {
     ),
     messageIntro: p("Pesan dari formulir portofolio", "Message from the portfolio form"),
     whatsappCta: p("Lanjutkan via WhatsApp", "Continue via WhatsApp"),
-    emailCta: p("Kirim via email", "Send via email"),
+    emailCta: p("Lanjutkan via email", "Continue via email"),
+    copyMessage: p("Salin pesan", "Copy message"),
+    copied: p("Pesan disalin.", "Message copied."),
     whatsappReady: p(
-      "WhatsApp terbuka dengan pesan Anda. Tekan Kirim di WhatsApp untuk mengirimnya.",
-      "WhatsApp opened with your message. Press Send in WhatsApp to deliver it.",
+      "Tekan Kirim di WhatsApp. Jika chat tidak terbuka, salin pesan dan gunakan nomor di atas.",
+      "Press Send in WhatsApp. If the chat doesn’t open, copy your message and use the number above.",
     ),
     emailReady: p(
-      "Aplikasi email terbuka dengan pesan Anda. Tekan Kirim untuk mengirimnya.",
-      "Your email app opened with the message. Press Send to deliver it.",
+      "Tekan Kirim di aplikasi email. Jika aplikasi tidak terbuka, salin pesan dan gunakan alamat email di atas.",
+      "Press Send in your email app. If it doesn’t open, copy your message and use the email address above.",
     ),
-    emailNotConfigured: p(
-      "Alamat email tujuan belum diatur.",
-      "The destination email address is not configured yet.",
+    manualCopy: p(
+      "Pilih dan salin teks di bawah ini secara manual.",
+      "Select and copy the text below manually.",
     ),
     emailSubject: p("Pesan dari portofolio", "Message from portfolio"),
   },
@@ -246,6 +233,6 @@ export const content = {
       "The link you opened may have moved or never existed. Let’s head back home.",
     ),
     homeCta: p("Kembali ke beranda", "Back to home"),
-    projectsCta: p("Lihat proyek", "View projects"),
+    projectsCta: p("Lihat proyek", "View project"),
   },
 } as const;

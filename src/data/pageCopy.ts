@@ -1,7 +1,7 @@
 import { site } from "@/data/site";
 
 export type PageCopy = {
-  /** Judul tanpa nama situs; template menambahkan "| Nice Dream". */
+  /** Judul tanpa nama pemilik portofolio. */
   title: string;
   titleEn: string;
   description: string;
@@ -14,43 +14,40 @@ export type PageCopy = {
  */
 export const pageCopy: Record<string, PageCopy> = {
   "/": {
-    title: site.role,
-    titleEn: site.role,
+    title: "Portofolio Web & Desktop",
+    titleEn: "Web & Desktop Portfolio",
     description: site.heroDescription,
-    descriptionEn:
-      "I’m Azzam. I’m learning software development by building real projects—from web applications with React, TypeScript, and AI assistance to desktop applications with Python.",
+    descriptionEn: site.heroDescriptionEn,
   },
   "/about": {
     title: "Tentang Saya",
     titleEn: "About Me",
-    description: "Kenali latar belakang, fokus, dan cara kerja Nice Dream.",
-    descriptionEn:
-      "Get to know Nice Dream’s background, focus, and way of working.",
+    description: "Kenali Azzam, teknisi jaringan yang belajar pemrograman dan mengembangkan NetDQM.",
+    descriptionEn: "Meet Azzam, a network technician learning to code and the creator of NetDQM.",
   },
   "/projects": {
-    title: "Proyek",
-    titleEn: "Projects",
-    description: "Proyek aplikasi desktop dan web yang dibangun Nice Dream.",
-    descriptionEn:
-      "Desktop and web application projects built by Nice Dream.",
+    title: "Proyek — NiceDream Production",
+    titleEn: "Featured Project — NiceDream Production",
+    description: "Kunjungi NiceDream Production, situs yang dibuat Azzam untuk menampilkan karya tim, layanan studio, dan kontak kolaborasi.",
+    descriptionEn: "Explore NiceDream Production, the website Azzam built to showcase the team’s work, studio services, and ways to collaborate.",
   },
   "/skills": {
     title: "Keahlian",
     titleEn: "Skills",
-    description: "Teknologi dan alat yang digunakan Nice Dream.",
-    descriptionEn: "Technologies and tools used by Nice Dream.",
+    description: "Teknologi yang digunakan Azzam untuk membangun aplikasi web dan desktop.",
+    descriptionEn: "The tools Azzam uses to build web and desktop applications.",
   },
   "/journey": {
     title: "Perjalanan",
     titleEn: "Journey",
-    description: "Perjalanan belajar dan proyek Nice Dream.",
-    descriptionEn: "Nice Dream’s learning journey and projects.",
+    description: "Perjalanan Azzam dari laboratorium komputer hingga merilis NetDQM.",
+    descriptionEn: "Azzam’s journey from working in a computer lab to releasing NetDQM.",
   },
   "/contact": {
     title: "Kontak",
     titleEn: "Contact",
-    description: "Hubungi Nice Dream untuk proyek dan kolaborasi.",
-    descriptionEn: "Contact Nice Dream for projects and collaboration.",
+    description: "Hubungi Azzam melalui WhatsApp atau email untuk membahas proyek dan kolaborasi.",
+    descriptionEn: "Contact Azzam on WhatsApp or by email to discuss a project or collaboration.",
   },
 };
 
@@ -71,8 +68,7 @@ export function getPageCopy(pathname: string): PageCopy {
 }
 
 export function pageTitle(pathname: string, language: "id" | "en") {
-  if (pathname === "/") return `${site.name} — ${site.role}`;
-
   const copy = getPageCopy(pathname);
-  return `${language === "id" ? copy.title : copy.titleEn} | ${site.name}`;
+  const title = language === "id" ? copy.title : copy.titleEn;
+  return pathname === "/" ? `${site.fullName} — ${title}` : `${title} | ${site.fullName}`;
 }

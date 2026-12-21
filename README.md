@@ -5,7 +5,7 @@ React 19, TypeScript, dan Tailwind CSS v4. Tema "Teal Ocean" dengan mode terang
 dan gelap, latar hujan kode Matrix, navigasi yang ramah keyboard, serta
 antarmuka dua bahasa (Indonesia/English) yang bisa diganti tanpa reload.
 
-Situs produksi: <https://nicedream.my.id>
+Portofolio pribadi di <https://portofolio.nicedream.my.id>. Situs NiceDream Production berada di <https://nicedream.my.id>.
 
 ## Stack
 
@@ -15,7 +15,7 @@ Situs produksi: <https://nicedream.my.id>
 | UI | React 19 |
 | Bahasa | TypeScript |
 | Styling | Tailwind CSS v4 (`@theme` + `@tailwindcss/turbopack`) |
-| Komentar pengunjung | [Supabase](https://supabase.com) (`@supabase/supabase-js`) |
+| Kontak | Draf WhatsApp dan email, serta salin pesan |
 | Lint | ESLint 9 (flat config, `eslint-config-next`) |
 | Font | Geist & Geist Mono via `next/font` |
 
@@ -48,8 +48,8 @@ docker compose up -d --build
 
 Situs tersedia lokal di <http://127.0.0.1:3000>. Port hanya dibuka pada loopback
 PC. Untuk menjalankan Cloudflare Tunnel, buat tunnel remotely-managed di
-dashboard Cloudflare dan atur hostname publik `nicedream.my.id` serta
-`www.nicedream.my.id` menuju `http://localhost:3000`. Connector memakai jaringan
+dashboard Cloudflare dan atur hostname publik `portofolio.nicedream.my.id`
+menuju `http://localhost:3000`. Connector memakai jaringan
 host PC dan HTTP/2. Simpan token tunnel dalam file `.env` yang diabaikan Git:
 
 ```text
@@ -61,44 +61,13 @@ commit token tersebut. Pantau log dengan `docker compose logs -f portfolio`
 atau `docker compose logs -f cloudflared`; hentikan layanan dengan
 `docker compose down`.
 
-## Variabel lingkungan
+## Formulir kontak
 
-Buat file `.env.local` di root project (sudah masuk `.gitignore`, jangan
-di-commit). Keduanya opsional — tanpa isi yang benar, situs tetap jalan dan
-hanya formulir komentar yang menampilkan pesan "Formulir belum tersambung".
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
-```
-
-| Variabel | Fungsi |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Project URL Supabase, harus diawali `https://` |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key (aman dipakai di browser karena dilindungi RLS) |
-
-Karena diawali `NEXT_PUBLIC_`, nilainya dibaca **saat build**, bukan saat
-runtime. Setelah mengubahnya di Vercel, lakukan redeploy.
-
-## Menyiapkan Supabase
-
-Formulir "Kritik dan Saran" di `/contact` memakai tabel `public.feedback`.
-
-1. Buat project di Supabase.
-2. Buka **SQL Editor**, tempel dan jalankan isi [`supabase/feedback.sql`](supabase/feedback.sql).
-   Skrip itu membuat tabel, mengaktifkan Row Level Security, dan dua policy:
-   - pengunjung hanya bisa **membaca** komentar dengan `approved = true`;
-   - pengunjung hanya bisa **mengirim** komentar dengan `approved = false`.
-3. Salin **Project URL** dan **publishable key** ke `.env.local`, lalu ke
-   Environment Variables project Vercel.
-4. **Moderasi manual:** buka **Table Editor → feedback**, ubah kolom
-   `approved` menjadi `true` untuk menampilkan komentar. Tidak ada panel admin.
-
-Kolom tabel: `id`, `name` (maks. 40 karakter, boleh kosong), `message`
-(1–1000 karakter), `approved`, `created_at`.
-
-> Catatan keamanan: belum ada rate limit atau captcha pada policy insert.
-> Spam bisa masuk ke database, tetapi tidak tampil sebelum disetujui.
+Pengunjung bisa mengisi nama atau inisial dan menulis pesan hingga 1.000 karakter.
+Formulir menyiapkan draf yang perlu dikirim sendiri melalui WhatsApp atau aplikasi
+email. Pengunjung juga bisa menyalin pesan jika aplikasi tersebut tidak tersedia.
+Portofolio tidak menyimpan pesan atau menampilkannya sebagai komentar publik.
+Formulir ini tidak memerlukan konfigurasi Supabase.
 
 ## Halaman
 
@@ -106,10 +75,10 @@ Kolom tabel: `id`, `name` (maks. 40 karakter, boleh kosong), `message`
 | --- | --- |
 | `/` | Hero + potret melingkar. Di layar < `md`, semua section ditumpuk di bawah hero |
 | `/about` | Latar belakang, fokus, dan cara kerja |
-| `/projects` | Kartu proyek + galeri screenshot |
+| `/projects` | Pratinjau NiceDream Production dan tautan ke situs studio |
 | `/skills` | Kelompok keahlian dan alat |
 | `/journey` | Timeline perjalanan belajar |
-| `/contact` | WhatsApp, Instagram + QR, dan formulir kritik & saran |
+| `/contact` | WhatsApp, email, GitHub, LinkedIn, Instagram + QR, dan formulir pesan |
 | Rute lain | Halaman 404 kustom, dua bahasa, dengan tautan kembali ke beranda dan proyek |
 
 Di desktop, beranda sengaja hanya menampilkan hero; section lain punya halaman
@@ -141,6 +110,7 @@ src/
 │   └── sitemap.ts
 ├── components/
 │   ├── Navbar.tsx          # Navigasi halaman, menu mobile, tombol tema & bahasa
+│   ├── SectionLink.tsx     # Tautan ke bagian beranda di ponsel dan rute di desktop
 │   ├── Footer.tsx
 │   ├── NotFound.tsx        # Isi halaman 404 (dua bahasa, mengikuti tema)
 │   ├── LanguageProvider.tsx# State bahasa, sinkronisasi <html lang>, judul, deskripsi
@@ -149,7 +119,7 @@ src/
 │   ├── PhotoGallery.tsx    # Galeri screenshot: panah, titik, swipe, keyboard
 │   ├── ProjectCard.tsx     # Kartu proyek
 │   ├── ProjectThumbnail.tsx
-│   ├── Feedback.tsx        # Formulir + daftar komentar (Supabase)
+│   ├── Feedback.tsx        # Draf pesan WhatsApp atau email dan tombol salin
 │   ├── Reveal.tsx          # Animasi scroll reveal (IntersectionObserver)
 │   ├── SectionHeading.tsx  # Judul section; <h2> di beranda, <h1> di subpage
 │   └── icons.tsx           # Ikon SVG inline, tanpa dependensi
@@ -171,7 +141,7 @@ src/
 └── lib/
     ├── cn.ts               # Penggabung className
     ├── metadata.ts         # Metadata per halaman dari pageCopy
-    └── supabase.ts         # Klien Supabase (null jika env kosong/tidak valid)
+    └── supabase.ts         # Klien lama untuk komentar, tidak dipakai formulir
 
 public/
 ├── gallery/                # Potret hero
@@ -179,7 +149,7 @@ public/
 ├── projects/<slug>/        # Screenshot proyek (.png/.webp)
 └── contact/instagram-qr.png
 
-supabase/feedback.sql       # Skema tabel + policy RLS
+supabase/feedback.sql       # Arsip skema komentar lama
 ```
 
 ## Kustomisasi
@@ -188,9 +158,8 @@ Hampir semua konten berada di `src/data/`, jadi tidak perlu menyentuh komponen.
 
 ### Identitas dan tautan — `src/data/site.ts`
 
-Nama, peran, lokasi, status ketersediaan, GitHub, Instagram, WhatsApp, URL
-produksi, dan `navItems`. `email` sengaja dibiarkan kosong; selama kosong,
-tombol email di bagian kontak tidak dirender. Nomor WhatsApp ditulis dalam
+Nama, peran, lokasi, status ketersediaan, tautan sosial, WhatsApp, email,
+URL portofolio, URL studio, dan `navItems`. Nomor WhatsApp ditulis dalam
 format lokal (`08…`) dan otomatis diubah menjadi tautan `wa.me/62…`.
 
 ### Potret hero — `src/data/gallery.ts` + `public/gallery/`
@@ -204,9 +173,11 @@ juga dipakai sebagai bahan gambar Open Graph.
 
 ### Proyek — `src/data/projects.ts` + `public/projects/<slug>/`
 
-Setiap proyek punya `title`, `category`, `year`, `description`, `stack`,
-`accent`, dan opsional `highlights`, `liveUrl`, `repoUrl`, `featured`, serta
-`images`. Versi Inggris memakai `titleEn`, `categoryEn`, `descriptionEn`,
+Hanya proyek dengan `featured: true` yang tampil di halaman Proyek dan beranda
+ponsel. Saat ini hanya NiceDream Production yang ditampilkan.
+Setiap proyek punya `slug`, `title`, `category`, `description`, `monogram`, dan
+`accent`. Kolom `year`, `stack`, `highlights`, `liveUrl`, `repoUrl`, dan `images`
+bersifat opsional. Versi Inggris memakai `titleEn`, `categoryEn`, `descriptionEn`,
 `highlightsEn`, dan `altEn` per gambar; jika tidak diisi, teks Indonesia yang
 dipakai. Tombol demo/repo hanya dirender jika URL diisi, jadi tidak ada tombol
 mati. Jika `images` berisi lebih dari satu screenshot, panah dan titik navigasi
@@ -231,7 +202,7 @@ muncul otomatis; autoplay dimatikan di kartu proyek.
 ### Keahlian dan perjalanan
 
 - `src/data/skills.ts` — kelompok keahlian (`skillGroups`).
-- `src/data/experience.ts` — timeline (`timeline`), urut dari terbaru.
+- `src/data/experience.ts` — timeline (`timeline`), urut dari awal hingga sekarang.
 
 ### Tema dan warna — `src/app/globals.css`
 
@@ -277,9 +248,8 @@ animasi dikurangi (saat itu hanya satu frame statis yang digambar).
 
 ## Deploy
 
-Paling mudah lewat Vercel: impor repo GitHub, tambahkan dua variabel Supabase
-di **Project Settings → Environment Variables**, lalu deploy. Setiap push ke
-`main` akan otomatis menghasilkan deployment baru.
+Untuk memakai Vercel, impor repositori GitHub dan pilih `main` sebagai cabang
+produksi. Hubungkan subdomain `portofolio.nicedream.my.id` ke proyek ini.
 
 Alternatif: `npm run build` lalu `npm run start` di server sendiri.
 
@@ -287,7 +257,6 @@ Alternatif: `npm run build` lalu `npm run start` di server sendiri.
 
 - Konten situs ditulis dalam Bahasa Indonesia dan Bahasa Inggris, dan sengaja
   tidak memuat proyek, pengalaman, atau angka yang tidak nyata.
-- Komentar pengunjung dimoderasi manual lewat dashboard Supabase.
 - `next.config.ts` mengaktifkan Cache Components, partial prefetching, dan
   header keamanan dasar (`X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy`).

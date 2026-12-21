@@ -2,7 +2,7 @@
 
 import { site } from "@/data/site";
 import { content } from "@/data/content";
-import Link from "next/link";
+import { SectionLink } from "@/components/SectionLink";
 import Image from "next/image";
 import { portrait } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
@@ -34,7 +34,7 @@ export function Hero() {
         <div className="absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
         <div className="absolute -left-40 top-44 h-80 w-80 rounded-full bg-cyan/10 blur-[120px]" />
       </div>
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-16 px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-40">
+      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-7 px-5 pb-12 pt-24 sm:gap-12 sm:px-8 sm:pt-32 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-28 lg:pt-40">
         <div className="@container">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1.5 text-xs font-medium text-accent-soft">
@@ -71,51 +71,53 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft"
+            <div className="mt-7 grid grid-cols-2 gap-2 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <SectionLink
+                section="projects"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-2 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft sm:gap-2 sm:px-5"
               >
                 {t(...content.hero.projectsCta)}
                 <IconArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  className="hidden h-4 w-4 transition-transform group-hover:translate-x-0.5 min-[360px]:block"
                   aria-hidden="true"
                 />
-              </Link>
+              </SectionLink>
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
+              <SectionLink
+                section="contact"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface/50 px-2 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface sm:gap-2 sm:px-5"
               >
-                <IconMail className="h-4 w-4 text-accent" aria-hidden="true" />
+                <IconMail className="hidden h-4 w-4 text-accent min-[360px]:block" aria-hidden="true" />
                 {t(...content.hero.contactCta)}
-              </Link>
+              </SectionLink>
 
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
-              >
-                <IconGithub className="h-4 w-4" aria-hidden="true" />
-                GitHub
-                <span className="sr-only">
-                  {t(...content.common.newTab)}
-                </span>
-              </a>
+              <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex">
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <IconGithub className="h-4 w-4" aria-hidden="true" />
+                  GitHub
+                  <span className="sr-only">
+                    {t(...content.common.newTab)}
+                  </span>
+                </a>
 
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
-              >
-                <IconLinkedin className="h-4 w-4" aria-hidden="true" />
-                LinkedIn
-                <span className="sr-only">
-                  {t(...content.common.newTab)}
-                </span>
-              </a>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <IconLinkedin className="h-4 w-4" aria-hidden="true" />
+                  LinkedIn
+                  <span className="sr-only">
+                    {t(...content.common.newTab)}
+                  </span>
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -143,7 +145,7 @@ function PortraitCard() {
           src={portrait.src}
           alt={t(portrait.alt, portrait.altEn)}
           fill
-          priority
+          preload
           sizes="(min-width: 1024px) 470px, (min-width: 640px) 432px, 84vw"
           className="object-cover object-center"
         />

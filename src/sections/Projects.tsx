@@ -24,16 +24,16 @@ export function Projects({ level = 2 }: { level?: 1 | 2 }) {
             index="02"
             eyebrow={t(...content.sections.projects.eyebrow)}
             title={t(...content.sections.projects.title)}
-            description={t(...content.sections.projects.description)}
             level={level}
           />
         </Reveal>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-8 space-y-6">
           {featured.map((project, index) => (
             <Reveal key={project.slug} delay={index * 80}>
               <ProjectCard
                 project={project}
+                eagerPreview={level === 1 && index === 0}
                 headingLevel={level === 1 ? 2 : 3}
               />
             </Reveal>

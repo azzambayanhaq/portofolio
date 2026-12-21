@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useSyncExternalStore } from "react";
 import type { Project, ProjectAccent } from "@/data/projects";
 import { PhotoGallery } from "@/components/PhotoGallery";
@@ -50,7 +51,15 @@ function hostOf(url: string | undefined, fallback: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-export function ProjectThumbnail({ project }: { project: Project }) {
+const previewSizes = "(min-width: 1200px) 526px, (min-width: 1024px) 45vw, 92vw";
+
+export function ProjectThumbnail({
+  project,
+  eager = false,
+}: {
+  project: Project;
+  eager?: boolean;
+}) {
   const t = useT();
   const tone = tones[project.accent];
   const theme = useSyncExternalStore(
@@ -64,12 +73,12 @@ export function ProjectThumbnail({ project }: { project: Project }) {
     alt: t(image.alt, image.altEn ?? image.alt),
   }));
   const themeImages =
-    project.slug === "website-pribadi" && theme === "light"
+    project.slug === "portofolio" && theme === "light"
       ? [...projectImages].reverse()
       : projectImages;
 
   return (
-    <div className="relative h-full min-h-52 w-full overflow-hidden bg-ink-soft">
+    <div className="relative h-full w-full overflow-hidden bg-ink-soft">
       <div
         aria-hidden="true"
         className={cn(
@@ -89,9 +98,9 @@ export function ProjectThumbnail({ project }: { project: Project }) {
         )}
       />
 
-      <div className="relative flex h-full flex-col gap-4 p-5">
+      <div className="relative flex h-full flex-col justify-center gap-3 p-3 sm:gap-4 sm:p-5">
         <div className="flex items-center gap-2 rounded-lg border border-line/60 bg-ink/70 px-3 py-2">
-          <span className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="hidden items-center gap-1.5 min-[375px]:flex" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-line-strong" />
             <span className="h-2 w-2 rounded-full bg-line-strong" />
             <span className="h-2 w-2 rounded-full bg-line-strong" />
@@ -104,7 +113,7 @@ export function ProjectThumbnail({ project }: { project: Project }) {
               aria-label={t(
                 ...content.project.visitHost(hostOf(project.liveUrl, fallbackHost)),
               )}
-              className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:text-accent"
+              className="min-w-0 flex-1 rounded bg-surface/70 px-2 py-1 font-mono text-[11px] text-muted transition-colors [overflow-wrap:anywhere] hover:text-accent"
             >
               {hostOf(project.liveUrl, fallbackHost)}
             </a>
@@ -115,13 +124,31 @@ export function ProjectThumbnail({ project }: { project: Project }) {
           )}
         </div>
 
-        {project.images?.length ? (
-          <div className="relative aspect-[4/3] min-h-56 w-full flex-none overflow-hidden rounded-lg border border-line/60 bg-ink lg:aspect-auto lg:min-h-0 lg:flex-1">
+        {themeImages.length === 1 && project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative block aspect-[2/1] w-full shrink-0 overflow-hidden rounded-lg bg-ink"
+          >
+            <Image
+              src={themeImages[0].src}
+              alt={themeImages[0].alt}
+              fill
+              loading={eager ? "eager" : "lazy"}
+              sizes={previewSizes}
+              className="object-contain"
+            />
+            <span className="sr-only">{t(...content.common.newTab)}</span>
+          </a>
+        ) : themeImages.length ? (
+          <div className="relative aspect-[3/2] w-full flex-none overflow-hidden rounded-lg border border-line/60 bg-ink lg:aspect-auto lg:min-h-48 lg:flex-1">
             <PhotoGallery
-              key={project.slug === "website-pribadi" ? theme : project.slug}
+              key={project.slug === "portofolio" ? theme : project.slug}
               images={themeImages}
               autoPlayMs={0}
-              sizes="(min-width: 1024px) 440px, 92vw"
+              priorityFirst={eager}
+              sizes={previewSizes}
               className="absolute inset-0"
               imageFit="contain"
               imageClassName="p-1"

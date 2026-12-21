@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/data/site";
+import { pageTitle } from "@/data/pageCopy";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MatrixRain } from "@/components/MatrixRain";
@@ -18,13 +19,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = `${site.name} — ${site.role}`;
+const title = pageTitle("/", "en");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: `%s | ${site.name}`,
+    template: `%s | ${site.fullName}`,
   },
   description: site.heroDescriptionEn,
   alternates: {
@@ -37,17 +38,18 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "Python",
-    site.name,
+    site.fullName,
+    "NetDQM",
   ],
-  authors: [{ name: site.name, url: site.github }],
-  creator: site.name,
+  authors: [{ name: site.fullName, url: site.url }],
+  creator: site.fullName,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
     title,
     description: site.heroDescriptionEn,
-    siteName: site.name,
+    siteName: site.fullName,
   },
   twitter: {
     card: "summary_large_image",
@@ -93,11 +95,6 @@ export default function RootLayout({
           </div>
         </LanguageProvider>
 
-        <noscript
-          dangerouslySetInnerHTML={{
-            __html: ".reveal{opacity:1;transform:none}",
-          }}
-        />
       </body>
     </html>
   );

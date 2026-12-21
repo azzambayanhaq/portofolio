@@ -12,8 +12,6 @@
   --color-accent: #82ece4;
   --color-accent-soft: #d9faf6;
   --color-cyan: #0fa3a8;
-  --color-matrix-primary: #82ece4;
-  --color-matrix-secondary: #0fa3a8;
 
   /* Warna tetap untuk bingkai foto hero; sengaja tidak ikut berubah saat tema berganti. */
   --color-photo-ink: #03181b;
@@ -26,6 +24,12 @@
     monospace;
 
   --animate-ping-slow: ping-slow 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Canvas membaca token ini langsung, tanpa kelas utilitas Tailwind. */
+:root {
+  --color-matrix-primary: var(--color-accent);
+  --color-matrix-secondary: var(--color-cyan);
 }
 
 html[data-theme="light"] {
@@ -88,7 +92,7 @@ html[data-theme="light"] .cloud-layer {
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.125rem;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -143,7 +147,8 @@ html[data-theme="light"] .cloud-layer {
       transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .reveal[data-visible="true"] {
+  .reveal[data-visible="true"],
+  .reveal:focus-within {
     opacity: 1;
     transform: none;
   }
@@ -162,6 +167,13 @@ html[data-theme="light"] .cloud-layer {
     /* Cadangan untuk browser tanpa dukungan container query. */
     font-size: 0.82em;
     font-size: min(0.82em, calc(6.5cqw + 0.4px));
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 

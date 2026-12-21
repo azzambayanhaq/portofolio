@@ -11,6 +11,7 @@ import {
 
 type ProjectCardProps = {
   project: Project;
+  eagerPreview?: boolean;
   className?: string;
   /** Halaman mandiri memakai 2 agar tidak melompat dari h1 ke h3. */
   headingLevel?: 2 | 3;
@@ -18,6 +19,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({
   project,
+  eagerPreview,
   className,
   headingLevel = 3,
 }: ProjectCardProps) {
@@ -38,7 +40,6 @@ export function ProjectCard({
     repoUrl,
     featured,
   } = project;
-  const highlightItems = highlightsEn ?? highlights;
 
   return (
     <article
@@ -54,10 +55,10 @@ export function ProjectCard({
       <div
         className={cn(
           "relative overflow-hidden border-b border-line/70",
-          featured && "lg:w-[46%] lg:shrink-0 lg:border-b-0 lg:border-r",
+          featured && "lg:w-[52%] lg:shrink-0 lg:border-b-0 lg:border-r",
         )}
       >
-        <ProjectThumbnail project={project} />
+        <ProjectThumbnail project={project} eager={eagerPreview} />
       </div>
 
       <div
@@ -70,8 +71,12 @@ export function ProjectCard({
           <span className="text-accent">
             {t(category, categoryEn ?? category)}
           </span>
-          <span className="h-px w-4 bg-line-strong" aria-hidden="true" />
-          <span className="text-muted">{year}</span>
+          {year && (
+            <>
+              <span className="h-px w-4 bg-line-strong" aria-hidden="true" />
+              <span className="text-muted">{year}</span>
+            </>
+          )}
         </div>
 
         <Heading className="mt-3 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
@@ -90,22 +95,24 @@ export function ProjectCard({
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
                   aria-hidden="true"
                 />
-                <span>{highlightItems?.[index] ?? item}</span>
+                <span>{t(item, highlightsEn?.[index] ?? item)}</span>
               </li>
             ))}
           </ul>
         ) : null}
 
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-md border border-line/70 bg-ink/50 px-2 py-1 font-mono text-[11px] text-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
+        {stack?.length ? (
+          <ul className="mt-5 flex flex-wrap gap-1.5">
+            {stack.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-md border border-line/70 bg-ink/50 px-2 py-1 font-mono text-[11px] text-muted"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
           {liveUrl ? (

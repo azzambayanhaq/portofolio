@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <div className="md:hidden">
+      <div className="md:hidden [&>section]:scroll-mt-0 [&>section]:py-12">
         <About />
         <Projects />
         <Skills />

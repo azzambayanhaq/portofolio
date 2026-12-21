@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,6 +16,7 @@ import {
   SidebarIcon,
 } from "@/components/icons";
 import { useLanguage, useT } from "@/components/LanguageProvider";
+import { SectionLink } from "@/components/SectionLink";
 
 type Theme = "light" | "dark";
 
@@ -55,7 +56,11 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const homeHref = pathname === "/" ? "/#hero" : "/";
+  const currentPage = navItems.find((item) => pathname === `/${item.id}`);
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -101,27 +106,36 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname, language]);
 
   useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
+    const query = window.matchMedia("(min-width: 48rem)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -136,9 +150,9 @@ export function Navbar() {
       className="fixed inset-y-0 left-0 z-50 hidden w-20 flex-col border-r border-line/70 bg-ink/90 px-3 py-6 backdrop-blur-xl lg:flex"
     >
       <div className="flex items-center justify-center">
-      <Link href="/" aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center justify-center rounded-lg">
-        <Image src="/logo.svg" alt="" width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
-      </Link>
+        <Link href={homeHref} aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center justify-center rounded-lg">
+          <Image src="/logo.svg" alt="" width={40} height={40} loading="eager" unoptimized className="h-10 w-10 object-contain" />
+        </Link>
       </div>
 
       <p className="sr-only">{t(...content.nav.navigation)}</p>
@@ -153,7 +167,7 @@ export function Navbar() {
                 className={cn(
                   "group relative flex items-center justify-center rounded-lg px-2 py-3 text-sm transition-colors duration-300 ease-out",
                   pathname === `/${item.id}`
-                    ? "bg-accent/10 text-accent"
+                    ? "bg-accent/10 text-accent before:absolute before:-left-3 before:h-6 before:w-1 before:rounded-r-full before:bg-accent"
                     : "text-muted hover:bg-accent/10 hover:text-accent",
                 )}
               >
@@ -175,6 +189,7 @@ export function Navbar() {
 
     <header
       id="top"
+      ref={header}
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300 lg:left-20",
         scrolled || open
@@ -182,9 +197,20 @@ export function Navbar() {
           : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:mx-0 lg:max-w-none lg:justify-end lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:mx-0 lg:max-w-none lg:px-8">
+        <div className="hidden items-center gap-3 text-sm lg:flex">
+          <Link href={homeHref} className="font-semibold text-fg hover:text-accent">
+            {site.name}
+          </Link>
+          {currentPage && (
+            <>
+              <span aria-hidden="true" className="text-muted">/</span>
+              <span className="text-accent">{t(currentPage.label, currentPage.labelEn)}</span>
+            </>
+          )}
+        </div>
         <Link
-          href="/"
+          href={homeHref}
           aria-label={`${site.name} — ${t(...content.nav.home)}`}
           onClick={() => setOpen(false)}
           className="group flex items-center gap-3 rounded-lg lg:hidden"
@@ -194,17 +220,10 @@ export function Navbar() {
             alt=""
             width={36}
             height={36}
+            loading="eager"
             unoptimized
             className="h-9 w-9 object-contain transition-transform group-hover:scale-105"
           />
-          <span className="hidden leading-tight lg:block">
-            <span className="block text-sm font-medium text-fg">
-              {site.name}
-            </span>
-            <span className="block whitespace-nowrap font-mono text-[11px] text-muted">
-              {site.role}
-            </span>
-          </span>
         </Link>
 
         <nav aria-label={t(...content.nav.mainNavigation)} className="hidden md:block lg:hidden">
@@ -215,7 +234,7 @@ export function Navbar() {
                   href={`/${item.id}`}
                   aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   className={cn(
-                    "relative block rounded-md px-3 py-2 text-sm transition-colors",
+                    "relative block rounded-md px-2 py-2 text-sm transition-colors",
                     pathname === `/${item.id}`
                       ? "text-accent"
                       : "text-muted hover:text-fg",
@@ -256,7 +275,6 @@ export function Navbar() {
               type="button"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
               aria-label={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
-              aria-pressed={theme === "light"}
               title={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
               className={cn(
                 "grid h-9 w-9 place-items-center rounded-lg border transition-colors",
@@ -277,7 +295,7 @@ export function Navbar() {
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t(...content.nav.githubProfile)}
+            aria-label={t(...content.nav.githubProfileNewTab)}
             className="grid h-9 w-9 place-items-center rounded-lg border border-line/80 text-muted transition-colors hover:border-accent/40 hover:text-accent"
           >
             <IconGithub className="h-4 w-4" aria-hidden="true" />
@@ -291,6 +309,7 @@ export function Navbar() {
           </Link>
 
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
@@ -316,31 +335,30 @@ export function Navbar() {
 
       <div
         id="mobile-menu"
+        inert={!open}
         className={cn(
-          "overflow-hidden border-t border-line/60 bg-ink/95 backdrop-blur-xl transition-all duration-300 md:hidden",
-          open ? "visible max-h-96 opacity-100" : "invisible max-h-0 opacity-0",
+          "overflow-y-auto overscroll-contain border-t border-line/60 bg-ink/95 backdrop-blur-xl transition-all duration-300 motion-reduce:transition-none md:hidden",
+          open ? "visible max-h-[calc(100dvh-4.25rem)] opacity-100" : "invisible max-h-0 opacity-0",
         )}
       >
         <nav aria-label={t(...content.nav.mobileNavigation)} className="mx-auto max-w-6xl px-5 py-4">
           <ul className="flex flex-col gap-1">
-            {navItems.map((item, index) => (
+            {navItems.map((item) => (
               <li key={item.id}>
-                <Link
-                  href={pathname === "/" ? `#${item.id}` : `/${item.id}`}
+                <SectionLink
+                  section={item.id}
                   aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors",
+                    "flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors",
                     pathname === `/${item.id}`
                       ? "bg-accent/10 text-accent"
                       : "text-muted hover:bg-surface/60 hover:text-fg",
                   )}
                 >
-            {t(item.label, item.labelEn)}
-                  <span className="font-mono text-[11px] text-muted">
-                    {`0${index + 1}`}
-                  </span>
-                </Link>
+                  <SidebarIcon id={item.id} />
+                  {t(item.label, item.labelEn)}
+                </SectionLink>
               </li>
             ))}
           </ul>

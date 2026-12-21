@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { content } from "@/data/content";
-import { site } from "@/data/site";
-import { IconMail, IconMessageCircle } from "@/components/icons";
+import { site, whatsappUrl } from "@/data/site";
+import { IconCopy, IconMail, IconMessageCircle } from "@/components/icons";
 import { useT } from "@/components/LanguageProvider";
 
 const copy = content.feedback;
@@ -13,34 +13,25 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const FeedbackHeading = headingLevel === 2 ? "h2" : "h3";
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<
+    "whatsappReady" | "emailReady" | "copied" | "manualCopy" | null
+  >(null);
 
-  function send(channel: "whatsapp" | "email") {
-    const lines = [
-      t(...copy.messageIntro),
-      ...(name.trim() ? [`${t(...copy.nameLabel)}: ${name.trim()}`] : []),
-      "",
-      message.trim(),
-    ];
-    const body = lines.join("\n");
+  const body = [
+    t(...copy.messageIntro),
+    ...(name.trim() ? [`${t(...copy.nameLabel)}: ${name.trim()}`] : []),
+    "",
+    message.trim(),
+  ].join("\r\n");
+  const empty = !message.trim();
 
-    if (channel === "whatsapp") {
-      const digits = site.whatsappNumber.replace(/\D/g, "");
-      const intlNumber = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
-      const url = `https://wa.me/${intlNumber}?text=${encodeURIComponent(body)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      setStatus(t(...copy.whatsappReady));
-      return;
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(body);
+      setStatus("copied");
+    } catch {
+      setStatus("manualCopy");
     }
-
-    if (!site.email) {
-      setStatus(t(...copy.emailNotConfigured));
-      return;
-    }
-
-    const subject = encodeURIComponent(t(...copy.emailSubject));
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-    setStatus(t(...copy.emailReady));
   }
 
   return (
@@ -53,68 +44,100 @@ export function Feedback({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
       </FeedbackHeading>
       <p className="mt-2 text-sm text-muted">{t(...copy.description)}</p>
 
-      <form className="mt-5 grid gap-3" onSubmit={(event) => event.preventDefault()}>
-        <label className="grid gap-1.5 text-sm text-fg">
-          {t(...copy.nameLabel)}
-          <span className="text-xs text-muted">{t(...copy.optional)}</span>
+      <form
+        className="mt-5 grid grid-cols-1 gap-4"
+        onChange={() => setStatus(null)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (empty) return;
+          const button = (event.nativeEvent as SubmitEvent).submitter;
+          const channel = button?.getAttribute("value");
+          const text = encodeURIComponent(body);
+          if (channel === "whatsapp") {
+            window.open(`${whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
+            setStatus("whatsappReady");
+          } else if (channel === "email" && site.email) {
+            const subject = encodeURIComponent(t(...copy.emailSubject));
+            window.location.href = `mailto:${site.email}?subject=${subject}&body=${text}`;
+            setStatus("emailReady");
+          }
+        }}
+      >
+        <label className="grid min-w-0 grid-cols-1 gap-1.5 text-sm text-fg">
+          <span>
+            {t(...copy.nameLabel)} <span className="text-xs text-muted">({t(...copy.optional)})</span>
+          </span>
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={40}
             autoComplete="name"
-            className="rounded-lg border border-line bg-surface/40 px-3 py-2.5 outline-none focus:border-accent"
+            className="min-w-0 rounded-lg border border-line-strong/70 bg-surface/60 px-3 py-2.5 text-base placeholder:text-muted focus:border-accent sm:text-sm"
             placeholder={t(...copy.namePlaceholder)}
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm text-fg">
-          {t(...copy.messageLabel)}
+        <label className="grid min-w-0 grid-cols-1 gap-1.5 text-sm text-fg">
+          <span className="flex justify-between gap-2">
+            {t(...copy.messageLabel)}
+            <span aria-hidden="true" className="text-xs tabular-nums text-muted">{message.length}/1000</span>
+          </span>
           <textarea
             required
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             maxLength={1000}
             rows={4}
-            className="resize-y rounded-lg border border-line bg-surface/40 px-3 py-2.5 outline-none focus:border-accent"
+            className="resize-y min-w-0 rounded-lg border border-line-strong/70 bg-surface/60 px-3 py-2.5 text-base placeholder:text-muted focus:border-accent sm:text-sm"
             placeholder={t(...copy.messagePlaceholder)}
           />
         </label>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <button
-            type="button"
-            disabled={!message.trim()}
-            onClick={(event) => {
-              const form = event.currentTarget.form;
-              if (form?.reportValidity()) {
-                send("whatsapp");
-              }
-            }}
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
+            type="submit"
+            value="whatsapp"
+            disabled={empty}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
           >
-            <IconMessageCircle className="h-4 w-4" aria-hidden="true" />
+            <IconMessageCircle className="h-4 w-4" />
             {t(...copy.whatsappCta)}
+            <span className="sr-only">{t(...content.common.newTab)}</span>
           </button>
+          {site.email && (
+            <button
+              type="submit"
+              value="email"
+              disabled={empty}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface/50 px-3 text-sm font-medium text-fg transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
+            >
+              <IconMail className="h-4 w-4 text-accent" />
+              {t(...copy.emailCta)}
+            </button>
+          )}
           <button
             type="button"
-            disabled={!message.trim()}
-            onClick={(event) => {
-              const form = event.currentTarget.form;
-              if (form?.reportValidity()) {
-                send("email");
-              }
-            }}
-            className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface/50 px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent/40 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={empty}
+            onClick={copyMessage}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-muted hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <IconMail className="h-4 w-4 text-accent" aria-hidden="true" />
-            {t(...copy.emailCta)}
+            <IconCopy className="h-4 w-4" />
+            {t(...copy.copyMessage)}
           </button>
-          {status ? (
-            <p role="status" className="text-sm text-muted">
-              {status}
-            </p>
-          ) : null}
         </div>
+        <p role="status" className="text-sm text-muted empty:hidden">
+          {status && t(...copy[status])}
+        </p>
+        {status === "manualCopy" && (
+          <textarea
+            readOnly
+            rows={5}
+            aria-label={t(...copy.copyMessage)}
+            className="min-w-0 rounded-lg border border-line bg-surface p-3 text-base text-fg"
+            value={body}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        )}
       </form>
     </section>
   );

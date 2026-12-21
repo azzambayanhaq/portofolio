@@ -7,11 +7,17 @@ import { getPageCopy, pageTitle } from "@/data/pageCopy";
 type Language = "id" | "en";
 const LanguageContext = createContext<{ language: Language; setLanguage: (value: Language) => void } | null>(null);
 const EVENT_NAME = "nice-dream-language-change";
+let sessionLanguage: Language | undefined;
 function subscribe(callback: () => void) {
   window.addEventListener(EVENT_NAME, callback);
-  return () => window.removeEventListener(EVENT_NAME, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(EVENT_NAME, callback);
+    window.removeEventListener("storage", callback);
+  };
 }
 function getLanguage(): Language {
+  if (sessionLanguage) return sessionLanguage;
   try {
     return localStorage.getItem("nice-dream-language") === "id" ? "id" : "en";
   } catch {
@@ -24,9 +30,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const language = useSyncExternalStore(subscribe, getLanguage, getServerLanguage);
   const pathname = usePathname();
 
-  // Saat halaman dimuat ulang dengan preferensi EN, konten berganti setelah
-  // hydration. Atribut lang, judul tab, dan meta description harus ikut
-  // berganti agar pembaca layar dan mesin pencari tahu bahasa yang dipakai.
+  // Samakan bahasa dokumen dan metadata dengan pilihan pengunjung setelah
+  // hidrasi atau saat berpindah halaman.
   useEffect(() => {
     const copy = getPageCopy(pathname);
     const desiredTitle = pageTitle(pathname, language);
@@ -66,8 +71,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   function changeLanguage(value: Language) {
     try {
       localStorage.setItem("nice-dream-language", value);
+      sessionLanguage = undefined;
     } catch {
-      // Preferensi tetap berlaku untuk sesi ini jika penyimpanan tidak tersedia.
+      sessionLanguage = value;
     }
     document.documentElement.lang = value;
     window.dispatchEvent(new Event(EVENT_NAME));

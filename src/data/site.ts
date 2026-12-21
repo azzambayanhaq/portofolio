@@ -1,5 +1,7 @@
 export type Site = {
   name: string;
+  fullName: string;
+  studioUrl: string;
   handle: string;
   role: string;
   location: string;
@@ -22,7 +24,9 @@ export type Site = {
 };
 
 export const site: Site = {
-  name: "Nice Dream",
+  name: "Azzam",
+  fullName: "Muhammad Azzam Bayaanul Haq",
+  studioUrl: "https://nicedream.my.id",
   handle: "azzambayanhaq",
   role: "Vibe Coder",
   location: "Indonesia",
@@ -41,10 +45,13 @@ export const site: Site = {
   taglineEn:
     "Building polished, easy-to-use web products and desktop applications.",
   heroDescription:
-    "Saya Azzam. Saya belajar pengembangan software dengan membangun proyek nyata—mulai dari aplikasi web menggunakan React, TypeScript, dan bantuan AI, hingga aplikasi desktop dengan Python.",
+    "Saya teknisi jaringan yang belajar membuat aplikasi web dan desktop. Berbekal pengalaman sebagai operator lab komputer, saya membangun NetDQM untuk membantu guru mengelola kelas.",
   heroDescriptionEn:
-    "I’m Azzam. I’m learning software development by building real projects—from web applications with React, TypeScript, and AI assistance to desktop applications with Python.",
+    "I’m a network technician learning to build web and desktop apps. Drawing on my experience as a computer lab operator, I built NetDQM to help teachers manage their classrooms.",
 };
+
+const whatsappDigits = site.whatsappNumber.replace(/\D/g, "").replace(/^0/, "62");
+export const whatsappUrl = `https://wa.me/${whatsappDigits}`;
 
 export const navItems = [
   { id: "about", label: "Tentang", labelEn: "About" },

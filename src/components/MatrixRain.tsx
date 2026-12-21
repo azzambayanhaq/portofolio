@@ -39,10 +39,9 @@ export function MatrixRain() {
 
     let width = 0;
     let height = 0;
-    let rowCount = 0;
     let drops: number[] = [];
-    let primary = "#82ece4";
-    let secondary = "#0fa3a8";
+    let primary: string;
+    let secondary: string;
     let frame = 0;
     let lastDraw = 0;
 
@@ -58,10 +57,8 @@ export function MatrixRain() {
 
     function readColors() {
       const styles = getComputedStyle(document.documentElement);
-      primary =
-        styles.getPropertyValue("--color-matrix-primary").trim() || "#82ece4";
-      secondary =
-        styles.getPropertyValue("--color-matrix-secondary").trim() || "#0fa3a8";
+      primary = styles.getPropertyValue("--color-matrix-primary").trim();
+      secondary = styles.getPropertyValue("--color-matrix-secondary").trim();
     }
 
     function draw(delta: number) {
@@ -114,7 +111,13 @@ export function MatrixRain() {
 
     function resize() {
       const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (
+        width === bounds.width &&
+        height === bounds.height &&
+        canvas.width === Math.round(bounds.width * ratio)
+      ) return;
 
       width = bounds.width;
       height = bounds.height;
@@ -122,17 +125,16 @@ export function MatrixRain() {
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      readColors();
-      rowCount = Math.ceil(height / FONT_SIZE);
-      drops = Array.from({ length: Math.ceil(width / columnStep) }, () =>
-        Math.random() * rowCount,
+      const rowCount = Math.ceil(height / FONT_SIZE);
+      drops = Array.from({ length: Math.ceil(width / columnStep) }, (_, i) =>
+        drops[i] ?? Math.random() * rowCount,
       );
       draw(0);
     }
 
     function loop(time: number) {
-      frame = window.requestAnimationFrame(loop);
       if (isPaused()) return;
+      frame = window.requestAnimationFrame(loop);
 
       // Lewati frame yang terlalu rapat supaya animasi tetap 30 fps.
       const elapsed = time - lastDraw;
@@ -142,47 +144,36 @@ export function MatrixRain() {
       draw(Math.min(elapsed / 1000, 0.1));
     }
 
-    function startLoop() {
+    function syncAnimation() {
       window.cancelAnimationFrame(frame);
+      if (document.hidden || document.documentElement.dataset.theme === "light") return;
+      readColors();
+      resize();
+      if (reducedMotion.matches) {
+        draw(0);
+        return;
+      }
       lastDraw = performance.now();
       frame = window.requestAnimationFrame(loop);
     }
 
-    function onMotionChange() {
-      window.cancelAnimationFrame(frame);
-      if (reducedMotion.matches) {
-        draw(0);
-      } else {
-        startLoop();
-      }
-    }
-
-    function onVisibilityChange() {
-      // Hindari lompatan besar saat tab kembali aktif.
-      lastDraw = performance.now();
-    }
-
-    const themeObserver = new MutationObserver(() => {
-      readColors();
-      if (isPaused()) draw(0);
-    });
+    const themeObserver = new MutationObserver(syncAnimation);
 
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
     window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    reducedMotion.addEventListener("change", onMotionChange);
+    document.addEventListener("visibilitychange", syncAnimation);
+    reducedMotion.addEventListener("change", syncAnimation);
 
-    resize();
-    if (!reducedMotion.matches) startLoop();
+    syncAnimation();
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      reducedMotion.removeEventListener("change", onMotionChange);
+      document.removeEventListener("visibilitychange", syncAnimation);
+      reducedMotion.removeEventListener("change", syncAnimation);
       themeObserver.disconnect();
     };
   }, []);

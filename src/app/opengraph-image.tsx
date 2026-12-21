@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { site } from "@/data/site";
 
 export const alt =
-  "Potret Azzam dan pratinjau website portofolio Nice Dream";
+  "Potret Azzam dan pratinjau portofolionya";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -145,7 +145,7 @@ export default function Image() {
               color: "#a3c9c5",
             }}
           >
-            <div style={{ display: "flex" }}>nicedream.my.id</div>
+            <div style={{ display: "flex" }}>{new URL(site.url).hostname}</div>
             <div style={{ display: "flex", color: "#82ece4" }}>
               Web · Desktop · AI
             </div>

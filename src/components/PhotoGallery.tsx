@@ -110,7 +110,8 @@ export function PhotoGallery({
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (count < 2 || event.pointerType === "mouse") return;
+    if (count < 2 || event.pointerType === "mouse" || !event.isPrimary) return;
+    if (event.target instanceof Element && event.target.closest("button")) return;
     dragStart.current = event.clientX;
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -126,13 +127,15 @@ export function PhotoGallery({
     setDrag(distance);
   };
 
-  const onPointerEnd = () => {
+  const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (dragStart.current === null) return;
     const distance = dragDistance.current;
     dragStart.current = null;
     dragDistance.current = 0;
     setDrag(0);
-    if (Math.abs(distance) >= SWIPE_THRESHOLD) step(distance < 0 ? 1 : -1);
+    if (event.type === "pointerup" && Math.abs(distance) >= SWIPE_THRESHOLD) {
+      step(distance < 0 ? 1 : -1);
+    }
   };
 
   if (count === 0) return null;
@@ -154,10 +157,10 @@ export function PhotoGallery({
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={{ touchAction: "pan-y" }}
+      style={{ touchAction: count > 1 ? "pan-y pinch-zoom" : "auto" }}
     >
       <div
-        className="flex h-full w-full"
+        className="flex h-full w-full motion-reduce:transition-none!"
         style={{
           transform: `translateX(calc(${-index * 100}% + ${drag}px))`,
           transition:
@@ -176,7 +179,7 @@ export function PhotoGallery({
               src={image.src}
               alt={image.alt}
               fill
-              priority={priorityFirst && position === 0}
+              preload={priorityFirst && position === 0}
               sizes={sizes}
               draggable={false}
               className={cn("object-center", imageClassName)}

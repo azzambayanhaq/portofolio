@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { pageCopy } from "@/data/pageCopy";
+import { pageCopy, pageTitle } from "@/data/pageCopy";
 import { site } from "@/data/site";
 
 const OG_IMAGE_ALT =
-  "Portrait of Azzam and a preview of the Nice Dream portfolio website";
+  "Portrait of Azzam and a preview of his portfolio website";
 
 /**
  * Metadata per halaman agar preview media sosial tidak selalu memakai judul
@@ -16,7 +16,7 @@ const OG_IMAGE_ALT =
  */
 export function pageMetadata(path: string): Metadata {
   const copy = pageCopy[path] ?? pageCopy["/"];
-  const fullTitle = `${copy.titleEn} | ${site.name}`;
+  const fullTitle = pageTitle(path, "en");
 
   return {
     title: copy.titleEn,
@@ -28,7 +28,7 @@ export function pageMetadata(path: string): Metadata {
       url: new URL(path, site.url).toString(),
       title: fullTitle,
       description: copy.descriptionEn,
-      siteName: site.name,
+      siteName: site.fullName,
       images: [
         {
           url: "/opengraph-image",

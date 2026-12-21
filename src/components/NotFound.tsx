@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SectionLink } from "@/components/SectionLink";
 import { content } from "@/data/content";
 import { useT } from "@/components/LanguageProvider";
 import { IconArrowRight, IconArrowUpRight } from "@/components/icons";
@@ -56,13 +57,13 @@ export function NotFound() {
               />
             </Link>
 
-            <Link
-              href="/projects"
+            <SectionLink
+              section="projects"
               className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
             >
               {t(...copy.projectsCta)}
               <IconArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </SectionLink>
           </div>
         </div>
       </section>

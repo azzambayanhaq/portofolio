@@ -10,6 +10,15 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
+    period: "2018",
+    title: "Mulai bekerja di Darul Qur’an Mulia",
+    titleEn: "Joined Darul Qur’an Mulia",
+    description:
+      "Saya pernah mengelola laboratorium komputer sebagai operator. Kini saya bekerja sebagai teknisi jaringan di DQM.",
+    descriptionEn:
+      "I worked as a computer lab operator at DQM. Today, I work there as a network technician.",
+  },
+  {
     period: "19 November 2026",
     title: "NetDQM — aplikasi open source",
     titleEn: "NetDQM — open-source app",
@@ -24,7 +33,7 @@ export const timeline: TimelineEntry[] = [
     title: "NetDQM — situs produk",
     titleEn: "NetDQM — product website",
     description:
-      "Membangun situs produk NetDQM dengan HTML, CSS, dan JavaScript: dokumentasi fitur, panduan unduh, dan halaman rilis, lalu dideploy ke Vercel.",
+      "Saya membuat situs NetDQM dengan HTML, CSS, dan JavaScript, lalu menerbitkannya di Vercel. Situs ini memuat penjelasan fitur, panduan unduh, dan catatan rilis.",
     descriptionEn:
       "Built the NetDQM product website with HTML, CSS, and JavaScript, including feature docs, download guides, and release pages, then deployed it to Vercel.",
     tags: ["HTML", "CSS", "JavaScript", "ChatGPT", "OpenCode", "Vercel"],
@@ -34,9 +43,9 @@ export const timeline: TimelineEntry[] = [
     title: "Website portofolio pribadi",
     titleEn: "Personal portfolio website",
     description:
-      "Membangun situs ini dengan Next.js 16, TypeScript, dan Tailwind CSS v4 — termasuk sistem desain kecil, animasi scroll reveal, dan navigasi yang ramah keyboard.",
+      "Saya membuat portofolio ini dengan Next.js, TypeScript, dan Tailwind CSS. Saya menambahkan dua pilihan bahasa, tema terang dan gelap, serta navigasi dengan keyboard.",
     descriptionEn:
-      "Built this site with Next.js 16, TypeScript, and Tailwind CSS v4, including a compact design system, scroll reveal animations, and keyboard-friendly navigation.",
+      "I built this portfolio with Next.js, TypeScript, and Tailwind CSS. I added support for two languages, light and dark themes, and keyboard navigation.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "ChatGPT", "OpenCode"],
   },
   {
