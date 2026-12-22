@@ -89,7 +89,7 @@ export default function RootLayout({
         <LanguageProvider>
           <SkipLink />
           <Navbar />
-          <div className="relative z-10 pl-0 transition-[padding] duration-300 lg:pl-[var(--sidebar-width,5rem)]">
+          <div className="relative z-10">
             {children}
             <Footer />
           </div>

@@ -257,7 +257,7 @@ export function IconContact(props: IconProps) {
   return <Stroke {...props}><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="12" cy="9" r="2.5" /><path d="M8 17a4 4 0 0 1 8 0" /></Stroke>;
 }
 
-export function SidebarIcon({ id }: { id: string }) {
+export function NavigationIcon({ id }: { id: string }) {
   const props = { className: "h-5 w-5", "aria-hidden": true as const };
   switch (id) {
     case "about": return <IconUser {...props} />;

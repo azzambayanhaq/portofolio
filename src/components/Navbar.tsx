@@ -8,12 +8,13 @@ import { navItems, site } from "@/data/site";
 import { content } from "@/data/content";
 import { cn } from "@/lib/cn";
 import {
+  IconArrowUpRight,
   IconClose,
   IconGithub,
   IconMenu,
   IconMoon,
   IconSun,
-  SidebarIcon,
+  NavigationIcon,
 } from "@/components/icons";
 import { useLanguage, useT } from "@/components/LanguageProvider";
 import { SectionLink } from "@/components/SectionLink";
@@ -53,14 +54,12 @@ function setTheme(theme: Theme) {
 }
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const homeHref = pathname === "/" ? "/#hero" : "/";
-  const currentPage = navItems.find((item) => pathname === `/${item.id}`);
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -94,7 +93,6 @@ export function Navbar() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
 
-      setScrolled(y > 10);
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
     };
 
@@ -144,76 +142,21 @@ export function Navbar() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
+  const themeLabel = t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode));
+  const languageLabel = t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian));
+
   return (
-    <>
-    <aside
-      className="fixed inset-y-0 left-0 z-50 hidden w-20 flex-col border-r border-line/70 bg-ink/90 px-3 py-6 backdrop-blur-xl lg:flex"
-    >
-      <div className="flex items-center justify-center">
-        <Link href={homeHref} aria-label={`${site.name} — ${t(...content.nav.home)}`} className="group flex items-center justify-center rounded-lg">
-          <Image src="/logo.svg" alt="" width={40} height={40} loading="eager" unoptimized className="h-10 w-10 object-contain" />
-        </Link>
-      </div>
-
-      <p className="sr-only">{t(...content.nav.navigation)}</p>
-      <nav aria-label={t(...content.nav.mainNavigation)} className="mt-3">
-        <ul className="flex flex-col gap-3">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={`/${item.id}`}
-                aria-current={pathname === `/${item.id}` ? "page" : undefined}
-                aria-label={t(item.label, item.labelEn)}
-                className={cn(
-                  "neu-button group relative flex items-center justify-center rounded-xl px-2 py-3 text-sm",
-                  pathname === `/${item.id}`
-                    ? "text-accent before:absolute before:-left-3 before:h-6 before:w-1 before:rounded-r-full before:bg-accent"
-                    : "text-muted hover:text-accent",
-                )}
-              >
-                <span className="grid h-5 w-5 shrink-0 place-items-center transition-transform duration-300 ease-out group-hover:scale-125 group-hover:drop-shadow-[0_0_8px_var(--color-accent)] motion-reduce:transition-none">
-                  <SidebarIcon id={item.id} />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-[calc(100%_+_0.5rem)] top-1/2 z-50 max-w-none origin-left -translate-y-1/2 -translate-x-1 scale-x-75 overflow-visible whitespace-nowrap rounded-full border border-accent/35 bg-ink/95 px-4 py-2 text-sm font-medium text-fg opacity-0 shadow-[0_8px_28px_rgba(6,44,48,0.45)] backdrop-blur-xl transition-[opacity,transform] duration-300 ease-out group-hover:translate-x-0 group-hover:scale-x-100 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:scale-x-100 group-focus-visible:opacity-100 motion-reduce:transition-none before:absolute before:-left-3 before:top-1/2 before:h-4 before:w-4 before:-translate-y-1/2 before:rounded-l-full before:bg-ink/95 before:content-['']"
-                >
-                  {t(item.label, item.labelEn)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </aside>
-
     <header
       id="top"
       ref={header}
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300 lg:left-20",
-        scrolled || open
-          ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
-          : "border-b border-transparent",
-      )}
+      className="fixed inset-x-3 top-3 z-50 mx-auto max-w-[77rem] sm:inset-x-5 sm:top-4"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:mx-0 lg:max-w-none lg:px-8">
-        <div className="hidden items-center gap-3 text-sm lg:flex">
-          <Link href={homeHref} className="font-semibold text-fg hover:text-accent">
-            {site.name}
-          </Link>
-          {currentPage && (
-            <>
-              <span aria-hidden="true" className="text-muted">/</span>
-              <span className="text-accent">{t(currentPage.label, currentPage.labelEn)}</span>
-            </>
-          )}
-        </div>
+      <div className="floating-nav relative flex h-[3.625rem] items-center justify-between gap-2 rounded-full px-3 sm:h-[4.125rem] sm:px-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-5">
         <Link
           href={homeHref}
-          aria-label={`${site.name} — ${t(...content.nav.home)}`}
+          aria-label={`NiceDream Production — ${site.name}, ${t(...content.nav.home)}`}
           onClick={() => setOpen(false)}
-          className="group flex items-center gap-3 rounded-lg lg:hidden"
+          className="group inline-flex items-center gap-2 rounded-lg justify-self-start"
         >
           <Image
             src="/logo.svg"
@@ -222,90 +165,82 @@ export function Navbar() {
             height={36}
             loading="eager"
             unoptimized
-            className="h-9 w-9 object-contain transition-transform group-hover:scale-105"
+            className="size-8 object-contain motion-safe:transition-transform motion-safe:group-hover:scale-105 sm:size-9"
           />
+          <span className="md:max-[52rem]:hidden">
+            <span className="block text-sm font-bold leading-tight tracking-tight">NiceDream</span>
+            <span className="mt-0.5 block font-mono text-[10px] uppercase leading-tight tracking-widest text-muted">
+              Production
+            </span>
+          </span>
         </Link>
 
-        <nav aria-label={t(...content.nav.mainNavigation)} className="hidden md:block lg:hidden">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <Link
-                  href={`/${item.id}`}
-                  aria-current={pathname === `/${item.id}` ? "page" : undefined}
-                  className={cn(
-                    "relative block rounded-md px-2 py-2 text-sm transition-colors",
-                    pathname === `/${item.id}`
-                      ? "text-accent"
-                      : "text-muted hover:text-fg",
-                  )}
-                >
-                  {t(item.label, item.labelEn)}
-                  <span
-                    aria-hidden="true"
+        <nav aria-label={t(...content.nav.mainNavigation)} className="hidden md:block">
+          <ul className="flex items-center lg:gap-1">
+            {navItems.map((item) => {
+              const href = `/${item.id}`;
+              const active = pathname === href;
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "absolute inset-x-3 -bottom-0.5 h-px bg-accent transition-opacity duration-300",
-                      pathname === `/${item.id}` ? "opacity-100" : "opacity-0",
+                      "block rounded-full px-2 py-2.5 text-[13px] font-semibold transition-colors lg:px-3 lg:text-sm xl:px-4",
+                      active
+                        ? "neu-inset text-accent"
+                        : "text-fg hover:bg-accent/10 hover:text-accent",
                     )}
-                  />
-                </Link>
-              </li>
-            ))}
+                  >
+                    {t(item.label, item.labelEn)}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div role="group" aria-label={t(...content.nav.chooseLanguage)} className="flex items-center text-xs">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "id" ? "en" : "id")}
-              aria-label={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
-              title={t(...(language === "id" ? content.nav.switchToEnglish : content.nav.switchToIndonesian))}
-              className="neu-button h-9 min-w-10 rounded-xl px-2.5 font-medium text-muted hover:text-accent"
-            >
-              {language === "id" ? "EN" : "ID"}
-            </button>
-          </div>
-          <div
-            role="group"
-            aria-label={t(...content.nav.chooseTheme)}
-            className="inline-flex items-center"
+        <div className="flex items-center gap-2 justify-self-end lg:gap-3">
+          <button
+            type="button"
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="neu-button grid size-9 place-items-center rounded-full text-fg hover:text-accent lg:size-10"
           >
-            <button
-              type="button"
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              aria-label={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
-              title={t(...(theme === "light" ? content.nav.darkMode : content.nav.lightMode))}
-              className={cn(
-                "neu-button grid h-9 w-9 place-items-center rounded-xl",
-                theme === "light"
-                  ? "bg-accent text-ink"
-                  : "text-muted hover:text-accent",
-              )}
-            >
-              {theme === "light" ? (
-                <IconMoon className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <IconSun className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
+            {theme === "light" ? (
+              <IconMoon className="size-4" aria-hidden="true" />
+            ) : (
+              <IconSun className="size-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setLanguage(language === "id" ? "en" : "id")}
+            aria-label={languageLabel}
+            title={languageLabel}
+            className="neu-button size-9 rounded-xl font-mono text-xs font-semibold text-fg hover:text-accent lg:size-10"
+          >
+            {language === "id" ? "EN" : "ID"}
+          </button>
 
           <a
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t(...content.nav.githubProfileNewTab)}
-            className="neu-button grid h-9 w-9 place-items-center rounded-xl text-muted hover:text-accent"
+            className="neu-button hidden size-9 place-items-center rounded-full text-fg hover:text-accent md:grid lg:size-10"
           >
-            <IconGithub className="h-4 w-4" aria-hidden="true" />
+            <IconGithub className="size-4" aria-hidden="true" />
           </a>
 
           <Link
             href="/contact"
-            className="neu-button hidden rounded-xl px-4 py-2 text-sm font-medium text-accent hover:text-accent-soft md:inline-flex"
+            className="neu-button hidden h-9 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-3 text-[13px] font-semibold text-ink hover:bg-accent-soft md:inline-flex lg:h-10 lg:px-4"
           >
             {t(...content.nav.contactCta)}
+            <IconArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
 
           <button
@@ -315,20 +250,19 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t(...content.nav.closeMenu) : t(...content.nav.openMenu)}
-            className="neu-button grid h-9 w-9 place-items-center rounded-xl text-fg hover:text-accent md:hidden"
+            className="neu-button grid size-9 place-items-center rounded-full text-fg hover:text-accent md:hidden"
           >
             {open ? (
-              <IconClose className="h-4 w-4" aria-hidden="true" />
+              <IconClose className="size-4" aria-hidden="true" />
             ) : (
-              <IconMenu className="h-4 w-4" aria-hidden="true" />
+              <IconMenu className="size-4" aria-hidden="true" />
             )}
           </button>
         </div>
-      </div>
 
-      <div className="h-px w-full overflow-hidden bg-line/50" aria-hidden="true">
         <div
-          className="h-px origin-left bg-gradient-to-r from-accent via-accent-soft to-cyan transition-transform duration-150"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-9 bottom-0 h-px origin-left bg-accent/60"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -337,8 +271,8 @@ export function Navbar() {
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "overflow-y-auto overscroll-contain border-t border-line/60 bg-ink/95 backdrop-blur-xl transition-all duration-300 motion-reduce:transition-none md:hidden",
-          open ? "visible max-h-[calc(100dvh-4.25rem)] opacity-100" : "invisible max-h-0 opacity-0",
+          "floating-nav absolute inset-x-0 top-[calc(100%+0.625rem)] overflow-y-auto overscroll-contain rounded-3xl transition-[max-height,opacity,visibility] duration-300 motion-reduce:transition-none md:hidden",
+          open ? "visible max-h-[calc(100dvh-6.5rem)] opacity-100" : "invisible max-h-0 opacity-0",
         )}
       >
         <nav aria-label={t(...content.nav.mobileNavigation)} className="mx-auto max-w-6xl px-5 py-4">
@@ -356,7 +290,7 @@ export function Navbar() {
                       : "text-muted hover:bg-surface/60 hover:text-fg",
                   )}
                 >
-                  <SidebarIcon id={item.id} />
+                  <NavigationIcon id={item.id} />
                   {t(item.label, item.labelEn)}
                 </SectionLink>
               </li>
@@ -379,6 +313,5 @@ export function Navbar() {
         </nav>
       </div>
     </header>
-    </>
   );
 }

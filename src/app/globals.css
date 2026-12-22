@@ -105,7 +105,7 @@ html[data-theme="light"] .cloud-layer {
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 4.125rem;
+    scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -152,6 +152,15 @@ html[data-theme="light"] .cloud-layer {
 }
 
 @layer components {
+  .floating-nav {
+    border: 1px solid var(--neu-edge);
+    background: var(--neu-sheen), color-mix(in srgb, var(--neu-face) 93%, transparent);
+    box-shadow:
+      inset 1px 1px 2px var(--neu-edge),
+      0 8px 24px -8px var(--neu-shade);
+    backdrop-filter: blur(20px);
+  }
+
   .neu-card,
   .neu-button,
   .neu-tile {
